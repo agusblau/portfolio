@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmbrioBot — Agustina Blau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Open+Sans:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+:root{--pc:#F0A500;--pc-soft:#E9EFF6;--pc-strong:#C98400}
+.hero-media{background:linear-gradient(135deg,#1F2550,#2B3470)}.hm-pad{padding:clamp(16px,4vw,64px)}.hm-pad .browser{box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.stk-wrap{height:320vh;position:relative}
+.stk-sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(200px,1fr) 3.4fr;gap:clamp(20px,3vw,48px);align-items:center;padding:80px var(--pad) 40px}
+.stk-labels{list-style:none;display:grid;gap:6px;align-self:center}
+.stk-labels li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:14px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .5s}
+.stk-labels li .n{font-size:12px;color:var(--muted);padding-top:6px}
+.stk-labels li .t{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.02em}
+.stk-labels li .d{grid-column:2;font-size:14px;color:#5a5651;max-height:0;overflow:hidden;transition:max-height .6s var(--ease),margin .6s var(--ease)}
+.stk-labels li.on{opacity:1}
+.stk-labels li.on .t{color:var(--ink)}
+.stk-labels li.on .n{color:#C98400}
+.stk-labels li.on .d{max-height:80px;margin-top:6px}
+.stk-stage{position:relative;overflow:hidden;border-radius:24px;height:min(78vh,calc((100vw - 2*var(--pad))*.68*.72));width:100%}
+.stk-card{position:absolute;inset:0;border-radius:24px;background:var(--bg);padding:clamp(12px,2vw,28px);display:grid;place-items:center;box-shadow:0 -20px 60px -40px rgba(29,37,84,.5)}
+.stk-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0d1230;opacity:var(--dim,0);pointer-events:none}
+.stk-card img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;image-rendering:auto;box-shadow:0 20px 50px -30px rgba(29,37,84,.5)}
+@media (max-width:800px){
+  .stk-wrap{height:280vh}
+  .stk-sticky{grid-template-columns:1fr;align-content:center;gap:16px;padding:70px var(--pad) 24px}
+  .stk-labels{grid-auto-flow:column;gap:8px}
+  .stk-labels li{grid-template-columns:1fr;border-top:2px solid var(--line);padding:8px 0}
+  .stk-labels li.on{border-color:var(--ink)}
+  .stk-labels li .n,.stk-labels li .d{display:none}
+  .stk-labels li .t{font-size:15px}
+  .stk-stage{height:min(62vh,calc((100vw - 2*var(--pad))*.75))}
+}
+/* componentes UI */
+.kit{background:#141A40;border-radius:26px;padding:clamp(12px,1.6vw,20px);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(110px,10vw,150px);gap:clamp(10px,1.2vw,16px);font-family:'Open Sans',sans-serif;color:#1D2554}
+.k{border-radius:18px;background:#F2F6FB;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden;transition:transform .6s var(--ease)}
+.k:hover{transform:translateY(-4px) rotate(-.6deg)}
+.kit{position:relative}
+.kit.pre .k{opacity:0}
+.k-btn{grid-column:1;grid-row:1}.k-aa.serif{grid-column:2;grid-row:1}.k-aa.sans{grid-column:3;grid-row:1}.k-modes{grid-column:4;grid-row:1/3}.k-step{grid-column:1;grid-row:2}.k-typing{grid-column:1;grid-row:3}.k-input{grid-column:4;grid-row:3}.k-chat{grid-column:1/3;grid-row:4}.k-colors{grid-column:3;grid-row:4}.k-sel{grid-column:4;grid-row:4}
+.k-hero{grid-column:2/4;grid-row:2/4;background:#fff;align-items:center;text-align:center}
+.k-hero img{width:clamp(70px,7vw,104px);animation:spin 26s linear infinite}
+.k-hero b{font-family:'Bitter',serif;font-size:clamp(26px,2.6vw,40px);font-weight:700}
+.k-hero span{font-size:13px;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.k-btn{background:#1D2554;align-items:flex-start}
+.kb-primary{background:#F7A600;color:#1D2554;border-radius:999px;padding:9px 14px;font-weight:600;font-size:13px}
+.kb-ghost{color:#91BDE1;font-weight:600;font-size:13px;padding-left:4px}
+.k-aa{align-items:flex-start;justify-content:flex-end}
+.k-aa b{font-size:clamp(40px,4vw,60px);line-height:.9}
+.k-aa span{font-size:12px;opacity:.7}
+.k-aa.serif{background:#F7A600}.k-aa.serif b{font-family:'Bitter',serif}
+.k-aa.sans{background:#91BDE1}.k-aa.sans b{font-family:'Open Sans',sans-serif;font-weight:600}
+.k-modes{gap:8px;justify-content:center}
+.km{border:1px solid rgba(29,37,84,.18);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;background:#fff;transition:background .3s}
+.km.on{background:#FFF1D1;border-color:#F7A600}
+.k-chat{background:#DCE9F5;gap:8px}
+.bub{max-width:88%;border-radius:14px;padding:9px 12px;font-size:12.5px;line-height:1.35}
+.bub.me{align-self:flex-end;background:#1D2554;color:#fff;border-bottom-right-radius:4px}
+.bub.bot{align-self:flex-start;background:#fff;display:flex;gap:8px;align-items:flex-start;border-bottom-left-radius:4px}
+.bub.bot img{width:22px;height:22px;flex:0 0 auto}
+.k-step{background:#fff;font-size:12px;font-weight:600}
+.bars{display:flex;gap:6px}
+.bars i{flex:1;height:5px;border-radius:4px;background:#DCE9F5;position:relative;overflow:hidden}
+.bars i.f{background:#1D2554}
+.bars i.p::after{content:"";position:absolute;inset:0;background:#1D2554;transform-origin:left;animation:fill 3s ease-in-out infinite}
+@keyframes fill{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.k-input{background:#fff;flex-direction:row;align-items:center;justify-content:space-between;font-size:13px;color:#8892B0}
+.k-input i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#1D2554;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.k-sel{background:#fff;font-size:13px;font-weight:600;position:relative}
+.k-sel small{font-size:11px;font-weight:500;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
+.k-sel i{position:absolute;right:16px;bottom:16px;font-style:normal}
+.k-colors{flex-direction:row;align-items:stretch;gap:6px;padding:10px;background:#fff}
+.k-colors i{flex:1;border-radius:10px;transition:flex .6s var(--ease)}
+.k-colors i:hover{flex:2.4}
+.k-typing{background:#1D2554;color:#fff;align-items:flex-start}
+.k-typing small{font-size:12px;opacity:.75}
+.dots{display:flex;gap:5px;background:#fff;border-radius:999px;padding:10px 12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#1D2554;animation:dot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+@media (max-width:900px){ .kit{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px} .kit .k{grid-column:auto;grid-row:auto} .kit .k-hero{grid-column:1/-1;grid-row:span 2} .kit .k-chat{grid-column:1/-1} .kit .k-modes{grid-row:span 2} .kit .k-typing{grid-column:1/-1} }
+</style>
+</head>
+<body>
+<div class="fade"></div>
+<div class="cursor"><span></span></div>
+<header class="nav">
+  <a href="index.html" class="logo pillbox">Agustina Blau<i>✶</i></a>
+  <div class="lang pillbox" role="group" aria-label="Idioma / Language"><i></i><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+  <a href="index.html#proyectos" class="crumb"><i>←</i><span data-i18n="all_work"></span></a>
+  <p class="cat mono"><span class="dot"></span><span data-i18n="cat"></span></p>
+  <h1 class="display"><span class="ln" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">EmbrioBot</span></span></h1>
+  <p class="sub" data-i18n="sub"></p>
+  <div class="meta"><div><span class="mono" data-i18n="f_client"></span><span data-i18n="v_client"></span></div><div><span class="mono" data-i18n="f_role"></span><span data-i18n="v_role"></span></div><div><span class="mono" data-i18n="f_year"></span>2026</div><div><span class="mono" data-i18n="f_tools"></span><span data-i18n="v_tools"></span></div></div>
+  <div class="hero-media"><div class="hm-pad"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>embriobot · prototipo</span></div><video src="img/chatbot/proto-hq.mp4" poster="img/chatbot/poster-hq.webp" data-auto loop muted playsinline></video></div></div></div>
+</section><section class="sec split">
+  <p class="mono muted rv" data-i18n="s1_l"></p>
+  <div>
+    <p class="big rv" data-i18n="s1_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="s1_c1t"></span></h4><p data-i18n="s1_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="s1_c2t"></span></h4><p data-i18n="s1_c2"></p></div>
+    </div>
+  </div>
+</section><section class="sec" style="padding-bottom:0"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="e_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="e_t"></h2><p class="lead muted rv" data-i18n="e_lead"></p></div></section><div class="stk-wrap"><div class="stk-sticky"><ul class="stk-labels"><li data-i="0"><span class="n">01</span><span class="t" data-i18n="e1"></span><span class="d" data-i18n="e1d"></span></li><li data-i="1"><span class="n">02</span><span class="t" data-i18n="e2"></span><span class="d" data-i18n="e2d"></span></li><li data-i="2"><span class="n">03</span><span class="t" data-i18n="e3"></span><span class="d" data-i18n="e3d"></span></li></ul><div class="stk-stage"><div class="stk-card" style="--bg:#DCE9F5"><img src="img/chatbot/wf-lo.webp" alt="" loading="lazy"></div><div class="stk-card" style="--bg:#F4E6C8"><img src="img/chatbot/wf-mid.webp" alt="" loading="lazy"></div><div class="stk-card" style="--bg:#1D2554"><img src="img/chatbot/wf-hi.webp" alt="" loading="lazy"></div></div></div></div><section class="sec"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="k_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="k_t"></h2><p class="lead muted rv" data-i18n="k_lead"></p></div><div class="kit pre">
+  <div class="k k-hero"><img src="img/chatbot/logo.png" alt="EmbrioBot"><b>EmbrioBot</b><span>Tutor IA de Embriología Humana</span></div>
+  <div class="k k-btn"><span class="kb-primary">+ <span data-i18n="k_new"></span></span><span class="kb-ghost">Saltar</span></div>
+  <div class="k k-aa serif"><b>Aa</b><span>Bitter</span></div>
+  <div class="k k-aa sans"><b>Aa</b><span>Open Sans</span></div>
+  <div class="k k-modes"><span class="km on">Explicame</span><span class="km">Evaluame</span><span class="km">Examen oral</span><span class="km">Razonar</span></div>
+  <div class="k k-chat"><p class="bub me" data-i18n="k_msg"></p><p class="bub bot"><img src="img/chatbot/logo.png" alt=""><span data-i18n="k_bot"></span></p></div>
+  <div class="k k-step"><span data-i18n="k_step"></span><div class="bars"><i class="f"></i><i class="p"></i><i></i></div></div>
+  <div class="k k-input"><span data-i18n="k_input"></span><i>↑</i></div>
+  <div class="k k-sel"><small data-i18n="k_mode"></small><span data-i18n="k_tp"></span><i>⌄</i></div>
+  <div class="k k-colors"><i style="background:#1D2554"></i><i style="background:#F7A600"></i><i style="background:#91BDE1"></i><i style="background:#F2F6FB"></i></div>
+  <div class="k k-typing"><span class="dots"><i></i><i></i><i></i></span><small data-i18n="k_typing"></small></div>
+</div></section><section class="sec split">
+  <p class="mono muted rv" data-i18n="ai_l"></p>
+  <div>
+    <p class="big rv" data-i18n="ai_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="ai_c1t"></span></h4><p data-i18n="ai_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="ai_c2t"></span></h4><p data-i18n="ai_c2"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="next" href="servigraff.html" data-cursor="view">
+  <span class="mono" data-i18n="next"></span>
+  <h2 class="display">Servigraff <i>→</i></h2>
+  <div class="row"><span data-i18n="rights"></span><span>Buenos Aires, AR</span></div>
+</a>
+<script>window.PAGE={T:{"es": {"cat": "Chatbot de Embriología · UX/UI · Prototipo con IA", "sub": "Un tutor con inteligencia artificial para que estudiantes de Medicina aprendan embriología dialogando, razonando y practicando para el examen.", "v_client": "Facultad de Medicina, UBA", "v_role": "Diseño UX/UI y prototipo interactivo", "v_tools": "Figma, Claude", "s1_l": "(El encargo)", "s1_big": "La cátedra necesitaba una herramienta que acompañe a los estudiantes fuera del aula: que <mark>explique, pregunte y evalúe</mark>, sin reemplazar al docente.", "s1_c1t": "Mi rol", "s1_c1": "Me encargué de la experiencia completa: flujos, wireframes e interfaz en Figma, y después el prototipo interactivo, construido con Claude.", "s1_c2t": "El desafío", "s1_c2": "Que una herramienta con mucha información se sienta simple: modos de estudio claros, un onboarding corto y un chat que no intimide.", "e_l": "(Evolución)", "e_t": "Del boceto a la interfaz", "e_lead": "La pantalla principal en tres momentos. Scrolleá para recorrerlos.", "e1": "Baja fidelidad", "e2": "Fidelidad media", "e3": "Alta fidelidad", "e1d": "Wireframe inicial: estructura y jerarquía.", "e2d": "Wireframe intermedio: contenido y modos de estudio.", "e3d": "Interfaz final, en el prototipo.", "m_l": "(Modos de estudio)", "m_t": "Seis formas de estudiar", "m_hint": "Tocá o pasá el mouse por cada modo.", "k_l": "(Componentes UI)", "k_t": "El sistema de la interfaz", "k_lead": "Las piezas que se repiten en toda la app: botones, modos, mensajes, campos y tipografías.", "k_new": "Nueva conversación", "k_msg": "Explicame la gastrulación como si recién empezara Embriología.", "k_bot": "¡Buena forma de empezar! La gastrulación ocurre durante la 3.ª semana…", "k_input": "Escribí tu mensaje…", "k_tp": "TP N.º 4 · Período embrionario", "k_step": "Paso 2 de 3", "k_mode": "Modo", "k_typing": "EmbrioBot está escribiendo", "m1": "Explicame", "m1d": "Desarrolla un tema paso a paso, con el nivel de detalle que el estudiante necesita.", "m2": "Ayudame a razonar", "m2d": "En lugar de dar la respuesta, guía con preguntas para llegar a ella.", "m3": "Evaluame", "m3d": "Genera preguntas de opción múltiple sobre el trabajo práctico elegido.", "m4": "Examen oral", "m4d": "Simula una instancia de examen para practicar cómo explicar un tema.", "m5": "Embriología y clínica", "m5d": "Conecta cada contenido con su relevancia en la práctica médica.", "m6": "Interpretá la imagen", "m6d": "Permite subir una imagen o preparado y analizarla con el tutor.", "ai_l": "(Diseñar con IA)", "ai_big": "Con Claude pasé de pantallas estáticas a un <mark>prototipo navegable real</mark>, para probar los flujos con el contenido de la cátedra.", "ai_c1t": "Qué gané", "ai_c1": "Velocidad para iterar y un prototipo que se siente como el producto final.", "ai_c2t": "Qué aprendí", "ai_c2": "La IA potencia el proceso, pero las decisiones de experiencia siguen siendo de diseño."}, "en": {"cat": "Embryology Chatbot · UX/UI · AI prototype", "sub": "An AI tutor that helps medical students learn embryology through dialogue, reasoning and exam practice.", "v_client": "School of Medicine, University of Buenos Aires", "v_role": "UX/UI design & interactive prototype", "v_tools": "Figma, Claude", "s1_l": "(The brief)", "s1_big": "The department needed a tool to support students outside the classroom: one that could <mark>explain, ask and assess</mark> without replacing the teacher.", "s1_c1t": "My role", "s1_c1": "I owned the whole experience: flows, wireframes and interface in Figma, and then the interactive prototype, built with Claude.", "s1_c2t": "The challenge", "s1_c2": "Making an information-heavy tool feel simple: clear study modes, a short onboarding and a chat that doesn’t feel intimidating.", "e_l": "(Evolution)", "e_t": "From sketch to interface", "e_lead": "The home screen in three stages. Scroll to go through them.", "e1": "Low fidelity", "e2": "Mid fidelity", "e3": "High fidelity", "e1d": "Initial wireframe: structure and hierarchy.", "e2d": "Mid-fi wireframe: content and study modes.", "e3d": "Final interface, in the prototype.", "m_l": "(Study modes)", "m_t": "Six ways to study", "m_hint": "Tap or hover over each mode.", "k_l": "(UI components)", "k_t": "The interface system", "k_lead": "The pieces repeated across the app: buttons, modes, messages, fields and typefaces.", "k_new": "New conversation", "k_msg": "Explain gastrulation as if I just started Embryology.", "k_bot": "Great place to start! Gastrulation happens during week 3…", "k_input": "Type your message…", "k_tp": "Assignment 4 · Embryonic period", "k_step": "Step 2 of 3", "k_mode": "Mode", "k_typing": "EmbrioBot is typing", "m1": "Explain it", "m1d": "Walks through a topic step by step, at the level of detail the student needs.", "m2": "Help me reason", "m2d": "Instead of giving the answer, it guides the student with questions.", "m3": "Quiz me", "m3d": "Creates multiple-choice questions about the selected assignment.", "m4": "Oral exam", "m4d": "Simulates an exam so students can practice explaining a topic.", "m5": "Embryology & clinic", "m5d": "Connects each topic with its relevance in medical practice.", "m6": "Read the image", "m6d": "Lets students upload an image or slide and analyze it with the tutor.", "ai_l": "(Designing with AI)", "ai_big": "With Claude I went from static screens to a <mark>real, clickable prototype</mark>, so we could test flows with the department’s content.", "ai_c1t": "What I gained", "ai_c1": "Speed to iterate and a prototype that feels like the final product.", "ai_c2t": "What I learned", "ai_c2": "AI boosts the process, but experience decisions are still design decisions."}}};(function(){
+const w=document.querySelector(".stk-wrap"), cards=[...document.querySelectorAll(".stk-card")], labs=[...document.querySelectorAll(".stk-labels li")];
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+(function(){const d=document.getElementById("navScroll"); if(!d) return;
+  d.addEventListener("wheel",e=>{ const max=d.scrollHeight-d.clientHeight, dy=e.deltaY;
+    if((dy>0&&d.scrollTop<max-1)||(dy<0&&d.scrollTop>0)){ d.scrollTop=Math.max(0,Math.min(max,d.scrollTop+dy)); e.preventDefault(); e.stopPropagation(); } },{passive:false});})();
+window.PAGE.tick=function(){ if(!w) return; const r=w.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const p=cl(-r.top/(w.offsetHeight-innerHeight),0,1)*(cards.length-1);
+  cards.forEach((c,i)=>{ const enter=cl(p-(i-1),0,1), behind=cl(p-i,0,1);
+    const y=i===0?0:Math.round((1-enter)*c.offsetHeight*1.1);
+    c.style.transform=y?`translateY(${y}px)`:"none"; c.style.zIndex=i; c.style.setProperty("--dim",(behind*.35).toFixed(3)); });
+  const a=Math.round(p); labs.forEach((l,i)=>l.classList.toggle("on",i===a)); };
+labs.forEach((l,i)=>l.addEventListener("click",()=>{ if(!w) return; const top=w.getBoundingClientRect().top+scrollY+(w.offsetHeight-innerHeight)*i/(cards.length-1); window.lenis?window.lenis.scrollTo(top):scrollTo({top,behavior:"smooth"}); }));
+labs.forEach(l=>l.style.cursor="pointer");
+const kit=document.querySelector(".kit");
+if(kit){ const go=()=>{ const ks=[...kit.querySelectorAll(".k")], kr=kit.getBoundingClientRect(), cx=kr.left+kr.width/2, cy=kr.top+kr.height/2;
+    kit.classList.remove("pre");
+    if(typeof gsap==="undefined"||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    ks.forEach(k=>{ const r=k.getBoundingClientRect(); k.dataset.dx=cx-(r.left+r.width/2); k.dataset.dy=cy-(r.top+r.height/2); });
+    const hero=kit.querySelector(".k-hero"), rest=ks.filter(k=>k!==hero);
+    gsap.fromTo(hero,{scale:.6,opacity:0},{scale:1,opacity:1,duration:.9,ease:"expo.out"});
+    gsap.fromTo(rest,{x:(i,k)=>+k.dataset.dx,y:(i,k)=>+k.dataset.dy,scale:.4,opacity:0,rotation:()=>(Math.random()-.5)*20},
+      {x:0,y:0,scale:1,opacity:1,rotation:0,duration:1.3,ease:"expo.out",stagger:{each:.05,from:"random"},delay:.25,clearProps:"transform"}); };
+  new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ go(); o.disconnect(); } },{threshold:.35}).observe(kit); }
+const kms=[...document.querySelectorAll(".km")]; let k=0; setInterval(()=>{ kms.forEach((m,i)=>m.classList.toggle("on",i===k)); k=(k+1)%kms.length; },1600);
+kms.forEach((m,i)=>m.addEventListener("mouseenter",()=>{kms.forEach(x=>x.classList.toggle("on",x===m)); k=i;}));})();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/project.js"></script>
+</body>
+</html>

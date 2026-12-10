@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUMB — Agustina Blau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+:root{--pc:#345BAB;--pc-soft:#EFE9D9;--pc-strong:#345BAB}
+.hero-media{background:#EFE9D9}
+.cbento{display:grid;grid-template-columns:1.45fr 1fr;grid-auto-rows:clamp(300px,32vw,460px);gap:16px}
+.cbento > div{border-radius:20px;overflow:hidden}
+.cb-blue{background:#345BAB;color:#EFE9D9;padding:clamp(24px,3.5vw,52px);display:flex;flex-direction:column;justify-content:space-between}
+.cb-blue .slogan{font-family:var(--display);font-weight:700;letter-spacing:-.045em;line-height:.88;font-size:clamp(54px,7.4vw,132px)}
+.cb-blue .txt{max-width:34ch;font-size:16px;opacity:.85}
+.cb-pal{display:flex;gap:10px;background:transparent}
+.cstrip{flex:1;border-radius:20px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;transition:flex .8s var(--ease);box-shadow:inset 0 0 0 1px rgba(26,26,26,.08)}
+.cstrip span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:15px;font-weight:600;letter-spacing:.04em}
+.cstrip:hover{flex:2.4}
+.cstrip.copied span::after{content:" ✓"}
+.cb-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cb-img:hover img{transform:scale(1.04)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(190px,22vw,330px);grid-auto-flow:dense;gap:16px}
+.cgrid figure{margin:0;border-radius:16px;overflow:hidden;background:var(--pc-soft)}
+.cgrid figure.tall{grid-row:span 2}
+.cgrid figure.wide{grid-column:span 2}
+.cgrid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cgrid figure:hover img{transform:scale(1.04)}
+@media (max-width:800px){
+  .cbento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .cb-blue{min-height:340px} .cb-pal{height:220px} .cb-img{aspect-ratio:4/3}
+  .cgrid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+}
+</style>
+</head>
+<body>
+<div class="fade"></div>
+<div class="cursor"><span></span></div>
+<header class="nav">
+  <a href="index.html" class="logo pillbox">Agustina Blau<i>✶</i></a>
+  <div class="lang pillbox" role="group" aria-label="Idioma / Language"><i></i><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+  <a href="index.html#proyectos" class="crumb"><i>←</i><span data-i18n="all_work"></span></a>
+  <p class="cat mono"><span class="dot"></span><span data-i18n="cat"></span></p>
+  <h1 class="display"><span class="ln" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">CRUMB</span></span></h1>
+  <p class="sub" data-i18n="sub"></p>
+  <div class="meta"><div><span class="mono" data-i18n="f_type"></span><span data-i18n="v_type"></span></div><div><span class="mono" data-i18n="f_role"></span><span data-i18n="v_role"></span></div><div><span class="mono" data-i18n="f_year"></span>2025</div><div><span class="mono" data-i18n="f_tools"></span><span data-i18n="v_tools"></span></div></div>
+  <div class="hero-media"><img src="img/crumb/hq-free-street-shop-facade-sign-mockup.webp" alt="CRUMB"></div>
+</section><section class="sec split">
+  <p class="mono muted rv" data-i18n="s1_l"></p>
+  <div>
+    <p class="big rv" data-i18n="s1_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="s1_c1t"></span></h4><p data-i18n="s1_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="s1_c2t"></span></h4><p data-i18n="s1_c2"></p></div>
+    </div>
+  </div>
+</section><section class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="b_l"></span></div>
+  <div class="cbento">
+    <div class="cb-blue rv"><p class="slogan" data-i18n="slogan"></p><p class="txt" data-i18n="b_txt"></p></div>
+    <div class="cb-pal rv"><button class="cstrip" style="background:#345BAB;color:#EFE9D9" data-hex="#345BAB" data-cursor="copy"><span>#345BAB</span></button><button class="cstrip" style="background:#EFE9D9;color:#345BAB" data-hex="#EFE9D9" data-cursor="copy"><span>#EFE9D9</span></button><button class="cstrip" style="background:#FFFFFF;color:#345BAB" data-hex="#FFFFFF" data-cursor="copy"><span>#FFFFFF</span></button></div>
+    <div class="cb-img rv"><img src="img/crumb/hq-mock-1-v2.webp" alt="" loading="lazy"></div>
+    <div class="cb-img rv"><img src="img/crumb/hq-taza.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+<div class="bleed"><img src="img/crumb/hq-poster-x3-v1.webp" alt="" loading="lazy" data-par="120"></div>
+<section class="sec"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="a_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="a_t"></h2><p class="lead muted rv" data-i18n="a_lead"></p></div><div class="cgrid"><figure class="rv tall"><img src="img/crumb/hq-tote-1.webp" alt="" loading="lazy"></figure><figure class="rv "><img src="img/crumb/hq-sign-1.webp" alt="" loading="lazy"></figure><figure class="rv "><img src="img/crumb/hq-bolsita-1.webp" alt="" loading="lazy"></figure><figure class="rv wide"><img src="img/crumb/hq-pilusossss.webp" alt="" loading="lazy"></figure><figure class="rv tall"><img src="img/crumb/hq-menu-frente.webp" alt="" loading="lazy"></figure><figure class="rv "><img src="img/crumb/hq-t-shirt-mockup.webp" alt="" loading="lazy"></figure><figure class="rv "><img src="img/crumb/hq-free-sidewalk-a-stand-mockup.webp" alt="" loading="lazy"></figure><figure class="rv "><img src="img/crumb/hq-bolsa-delivery.webp" alt="" loading="lazy"></figure><figure class="rv "><img src="img/crumb/hq-cuadros-x3.webp" alt="" loading="lazy"></figure></div></section>
+</main>
+<div class="behance rv"><a href="https://www.behance.net/gallery/219577981/CRUMB-Bakery-Brand-identity-design" target="_blank" rel="noopener"><span data-i18n="behance"></span><i>↗</i></a></div>
+<a class="next" href="chatbot.html" data-cursor="view">
+  <span class="mono" data-i18n="next"></span>
+  <h2 class="display">EmbrioBot <i>→</i></h2>
+  <div class="row"><span data-i18n="rights"></span><span>Buenos Aires, AR</span></div>
+</a>
+<script>window.PAGE={T:{"es": {"cat": "Branding · Identidad visual", "sub": "Una panadería ficticia para explorar el branding de punta a punta: logo, personaje, paleta y aplicaciones.", "v_type": "Proyecto personal", "v_role": "Diseño de identidad visual", "v_tools": "Illustrator, Figma", "s1_l": "(Sobre el proyecto)", "s1_big": "CRUMB combina la estética contemporánea con la <mark>calidez</mark> de la panadería artesanal: una marca simple, cercana y con mucha personalidad.", "s1_c1t": "La idea", "s1_c1": "Tenía ganas de explorar el diseño gráfico y el branding: crear una marca desde cero, con todo su universo visual.", "s1_c2t": "Cómo lo hice", "s1_c2": "Dibujé y vectoricé el logo y el personaje en Illustrator, y armé el sistema y las aplicaciones en Figma.", "b_l": "(La marca)", "slogan": "Simply good bread.", "b_txt": "Un azul intenso, un crema cálido y un pan que camina: pocos elementos, muy reconocibles.", "pal": "Paleta", "a_l": "(Aplicaciones)", "a_t": "La marca en el mundo", "a_lead": "Fachada, packaging, merch y menú: así vive CRUMB fuera de la pantalla."}, "en": {"cat": "Branding · Visual identity", "sub": "A fictional bakery to explore branding end to end: logo, character, palette and applications.", "v_type": "Personal project", "v_role": "Visual identity design", "v_tools": "Illustrator, Figma", "s1_l": "(About the project)", "s1_big": "CRUMB blends contemporary aesthetics with the <mark>warmth</mark> of an artisan bakery: a simple, friendly brand with lots of personality.", "s1_c1t": "The idea", "s1_c1": "I wanted to explore graphic design and branding: creating a brand from scratch, with its whole visual universe.", "s1_c2t": "How I made it", "s1_c2": "I drew and vectorized the logo and character in Illustrator, and built the system and applications in Figma.", "b_l": "(The brand)", "slogan": "Simply good bread.", "b_txt": "A bold blue, a warm cream and a walking loaf: few elements, instantly recognizable.", "pal": "Palette", "a_l": "(Applications)", "a_t": "The brand out in the world", "a_lead": "Storefront, packaging, merch and menu: this is how CRUMB lives beyond the screen."}}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/project.js"></script>
+</body>
+</html>

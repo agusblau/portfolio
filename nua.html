@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nua Skincare — Agustina Blau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+:root{--pc:#AEB65C;--pc-soft:#F6F1E5;--pc-strong:#35443F}
+.hero-media{background:#D9CFC2}.hm-pad{padding:clamp(16px,4vw,64px)}.hm-pad .browser{box-shadow:0 40px 80px -30px rgba(53,68,63,.45)}
+.visit{display:inline-flex;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;border:1px solid var(--line);transition:background .3s}
+.visit:hover{background:var(--accent)}
+/* sistema gráfico */
+.ds{background:#2F3B37;border-radius:24px;padding:clamp(14px,2vw,26px);display:grid;gap:clamp(12px,1.6vw,20px)}
+.ds-colors{display:flex;gap:clamp(8px,1vw,14px);height:clamp(220px,24vw,340px)}
+.ds-c{flex:1;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding:18px 0;transition:flex .8s var(--ease);position:relative}
+.ds-c span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:500;letter-spacing:.03em}
+.ds-c.grad{flex:4.2;justify-content:flex-start;padding:20px 22px;background:radial-gradient(circle at 30% 80%,#E6E8AE 0,transparent 55%),radial-gradient(circle at 75% 30%,#C3C9DC 0,transparent 55%),linear-gradient(120deg,#F6F1E5,#E6E8AE 45%,#C3C9DC);color:#35443F}
+.ds-c.grad span{writing-mode:horizontal-tb;transform:none}
+.ds-colors:hover .ds-c.grad{flex:2.2}
+.ds-colors .ds-c:not(.grad):hover{flex:2.6}
+.ds-c.copied span::after{content:" ✓"}
+.ds-type{position:relative;background:#F6F1E5;border-radius:18px;height:clamp(150px,17vw,240px);perspective:900px;display:grid;place-items:center;overflow:hidden;outline:none}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s var(--ease)}
+.face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;color:#35443F;font-size:clamp(56px,9vw,150px);line-height:1}
+.face.a{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
+.face.b{font-family:'Figtree',sans-serif;transform:rotateX(180deg);letter-spacing:-.02em}
+.ds-type:hover .flip,.ds-type:focus .flip,.ds-type.on .flip{transform:rotateX(180deg)}
+.ds-type .hint{position:absolute;right:16px;bottom:12px;font-size:12px;color:#35443F;opacity:.55}
+@media (max-width:700px){ .ds-colors{height:auto;flex-wrap:wrap} .ds-c{flex:1 1 20%;min-height:150px} .ds-c.grad{flex:1 1 100%;min-height:140px} }
+/* elementos que caen */
+.drop{position:relative;height:clamp(520px,58vw,720px);border-radius:24px;background:#E6E8AE;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.drop .ui{position:absolute;left:0;top:0;will-change:transform;cursor:grab;white-space:nowrap;font-family:'Figtree',sans-serif;color:#35443F;visibility:hidden}
+.drop.ready .ui{visibility:visible}
+.drop .ui:active{cursor:grabbing}
+.u-btn{padding:18px 34px;border-radius:999px;font-size:clamp(16px,1.5vw,22px);font-weight:500}
+.u-btn.dark{background:#35443F;color:#F6F1E5!important}
+.u-btn.lav{background:#C3C9DC}
+.u-btn.line{background:#F6F1E5;box-shadow:inset 0 0 0 1.5px #35443F}
+.u-pill{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 20px 12px 12px;font-size:16px;font-weight:500}
+.u-pill i{width:26px;height:26px;border-radius:50%;background:#AEB65C}
+.u-card{width:clamp(170px,15vw,220px);background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(53,68,63,.6)}
+.u-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;pointer-events:none}
+.u-card div{display:flex;flex-direction:column;padding:10px 4px 4px;white-space:normal}
+.u-card b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.05}
+.u-card span{font-size:14px;margin-top:4px;opacity:.7}
+.u-ring{width:clamp(110px,10vw,140px);height:clamp(110px,10vw,140px);border-radius:50%;background:#C3C9DC;display:grid;place-items:center}
+.u-ring svg{position:absolute;inset:6%;width:88%;height:88%;animation:spin 14s linear infinite}
+.u-ring text{font-size:10.5px;letter-spacing:2px;fill:#35443F;font-family:'Figtree',sans-serif}
+.u-ring i{width:16%;height:16%;border-radius:50%;background:#35443F}
+@keyframes spin{to{transform:rotate(360deg)}}
+.u-stars{background:#35443F;color:#E6E8AE!important;border-radius:14px;padding:12px 18px;font-size:20px;letter-spacing:2px}
+.u-stars span{color:#F6F1E5;font-size:15px;letter-spacing:0;margin-left:6px}
+.u-qty{display:flex;align-items:center;gap:18px;background:#fff;border-radius:999px;padding:12px 20px;font-size:20px}
+.u-qty b{font-weight:400}
+.u-serif{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:clamp(40px,5vw,72px);line-height:1;padding:4px 10px}
+.u-cart{width:66px;height:66px;border-radius:20px;background:#fff;display:grid;place-items:center}
+.u-cart svg{width:30px;height:30px}
+.u-tag{background:#35443F;color:#E6E8AE!important;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.u-tag.lime{background:var(--accent);color:#1A1A1A!important}
+.u-swatch{display:flex;gap:6px;background:#fff;border-radius:999px;padding:8px}
+.u-swatch i{width:30px;height:30px;border-radius:50%;display:block}
+.u-quote{background:#F6F1E5;border-radius:18px;padding:18px 24px;font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:28px}
+.u-logo{background:#F6F1E5;border-radius:18px;padding:12px 22px;font-family:'Cormorant Garamond',serif!important;font-size:40px}
+.drop-reset{position:absolute;right:16px;top:16px;z-index:5;background:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500;transition:background .3s}
+.drop-reset:hover{background:var(--accent)}
+/* collage con scroll */
+.coll-wrap{height:340vh;position:relative}
+.coll-sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.coll{position:relative;width:min(34vw,440px);aspect-ratio:4/5}
+.cc{position:absolute;inset:0;border-radius:18px;overflow:hidden;isolation:isolate;will-change:transform,opacity;box-shadow:0 30px 60px -30px rgba(53,68,63,.45);background:#F6F1E5}
+.cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cc-green{background:#E6E8AE;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:space-between;color:#35443F}
+.cc-green p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(34px,3.6vw,58px);line-height:1}
+.cc-lav{background:#C3C9DC;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:space-between;color:#35443F}
+.cc-lav p{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3vw,48px);line-height:1.05}
+.cc-dark{background:#35443F;color:#F6F1E5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.cc-dark b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(70px,8vw,130px);line-height:.9}
+.cc-dark span{font-size:15px;opacity:.8}
+.cc-dark em{font-family:'Cormorant Garamond',serif}
+@media (max-width:800px){ .coll{width:62vw} .coll-wrap{height:300vh} .drop{height:640px} }
+</style>
+</head>
+<body>
+<div class="fade"></div>
+<div class="cursor"><span></span></div>
+<header class="nav">
+  <a href="index.html" class="logo pillbox">Agustina Blau<i>✶</i></a>
+  <div class="lang pillbox" role="group" aria-label="Idioma / Language"><i></i><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+  <a href="index.html#proyectos" class="crumb"><i>←</i><span data-i18n="all_work"></span></a>
+  <p class="cat mono"><span class="dot"></span><span data-i18n="cat"></span></p>
+  <h1 class="display"><span class="ln" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">Nua Skincare</span></span></h1>
+  <p class="sub" data-i18n="sub"></p>
+  <div class="meta"><div><span class="mono" data-i18n="f_type"></span><span data-i18n="v_type"></span></div><div><span class="mono" data-i18n="f_role"></span><span data-i18n="v_role"></span></div><div><span class="mono" data-i18n="f_year"></span>2025</div><div><span class="mono" data-i18n="f_tools"></span><span data-i18n="v_tools"></span></div></div>
+  <div class="hero-media"><img src="img/nua/cover-laptop.webp" alt="Nua Skincare"></div>
+</section><div class="wrap" style="padding:18px var(--pad) 0"><a class="visit" href="https://nua-skincare.framer.website/" target="_blank" rel="noopener" data-i18n="visit"></a></div><section class="sec split">
+  <p class="mono muted rv" data-i18n="s1_l"></p>
+  <div>
+    <p class="big rv" data-i18n="s1_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="s1_c1t"></span></h4><p data-i18n="s1_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="s1_c2t"></span></h4><p data-i18n="s1_c2"></p></div>
+    </div>
+  </div>
+</section><section class="sec"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="y_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="y_t"></h2><p class="lead muted rv" data-i18n="y_lead"></p></div>
+  <div class="ds rv">
+    <div class="ds-colors"><div class="ds-c grad"><span data-i18n="grad"></span></div><button class="ds-c" style="background:#E6E8AE;color:#35443F" data-hex="#E6E8AE" data-cursor="copy"><span>#E6E8AE</span></button><button class="ds-c" style="background:#F6F1E5;color:#35443F" data-hex="#F6F1E5" data-cursor="copy"><span>#F6F1E5</span></button><button class="ds-c" style="background:#C3C9DC;color:#35443F" data-hex="#C3C9DC" data-cursor="copy"><span>#C3C9DC</span></button><button class="ds-c" style="background:#35443F;color:#F6F1E5" data-hex="#35443F" data-cursor="copy"><span>#35443F</span></button></div>
+    <div class="ds-type" tabindex="0"><div class="flip"><div class="face a">Gambetta</div><div class="face b">Figtree</div></div><span class="hint" data-i18n="hover_type"></span></div>
+  </div>
+</section>
+<section class="sec"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="sc_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="sc_t"></h2><p class="lead muted rv" data-i18n="sc_lead"></p></div>
+  <div class="browser rv"><div class="bar"><i></i><i></i><i></i><span>nua-skincare.framer.website</span></div><div class="live " style="--ratio:16/9" data-src="https://nua-skincare.framer.website/" data-fallback="img/nua/site3.webp" data-scroll="1" data-title="Nua Skincare"></div></div>
+</section>
+<section class="sec"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="ui_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="ui_t"></h2><p class="lead muted rv" data-i18n="ui_lead"></p></div>
+  <div class="drop rv" id="drop">
+<div class="ui u-btn dark" data-i18n="u_shop"></div>
+<div class="ui u-btn lav" data-i18n="u_learn"></div>
+<div class="ui u-pill"><i></i><span data-i18n="u_best"></span></div>
+<div class="ui u-card"><img src="img/nua/p1.webp" alt="" draggable="false"><div><b>Botanical Glow Serum</b><span>$15.00</span></div></div>
+<div class="ui u-card"><img src="img/nua/p3.webp" alt="" draggable="false"><div><b>Nourish &amp; Calm Toner</b><span>$19.00</span></div></div>
+<div class="ui u-ring"><svg viewBox="0 0 100 100"><defs><path id="rp" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#rp">IN TOWN · BEST SKINCARE ·</textPath></text></svg><i></i></div>
+<div class="ui u-stars">★★★★★ <span>4.9</span></div>
+<div class="ui u-qty"><b>−</b><span>1</span><b>+</b></div>
+<div class="ui u-serif" data-i18n="u_glow"></div>
+<div class="ui u-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+<div class="ui u-btn line" data-i18n="u_add"></div>
+<div class="ui u-tag" data-i18n="u_new"></div>
+<div class="ui u-swatch"><i style="background:#E6E8AE"></i><i style="background:#C3C9DC"></i><i style="background:#35443F"></i></div>
+<div class="ui u-quote" data-i18n="u_quote"></div>
+<div class="ui u-tag lime" data-i18n="u_free"></div>
+<div class="ui u-logo">Nua</div><button class="drop-reset" data-i18n="ui_reset"></button></div>
+</section>
+<section class="sec" style="padding-bottom:0"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="co_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="co_t"></h2><p class="lead muted rv" data-i18n="co_lead"></p></div></section>
+<div class="coll-wrap"><div class="coll-sticky"><div class="coll" id="coll"><div class="cc"><img src="img/nua/c-lavender.webp" alt="" loading="lazy"></div><div class="cc cc-green"><span class="mono">Nua · Skincare</span><p data-i18n="c_glow"></p></div><div class="cc"><img src="img/nua/c-endless.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-everdrop.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-soap.webp" alt="" loading="lazy"></div><div class="cc cc-dark"><b>Nua</b><span>Mindful skincare for <em>modern living</em></span></div><div class="cc"><img src="img/nua/c-guasha.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-facial.webp" alt="" loading="lazy"></div><div class="cc cc-lav"><p data-i18n="c_q"></p><span class="mono">Nua</span></div><div class="cc"><img src="img/nua/c-hands.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-tools.webp" alt="" loading="lazy"></div></div></div></div>
+</main>
+<div class="behance rv"><a href="https://www.behance.net/gallery/235593765/Landing-Page-Nua-Skincare" target="_blank" rel="noopener"><span data-i18n="behance"></span><i>↗</i></a></div>
+<a class="next" href="crumb.html" data-cursor="view">
+  <span class="mono" data-i18n="next"></span>
+  <h2 class="display">CRUMB <i>→</i></h2>
+  <div class="row"><span data-i18n="rights"></span><span>Buenos Aires, AR</span></div>
+</a>
+<script>window.PAGE={T:{"es": {"cat": "Diseño web · De Figma a Framer", "sub": "Una marca ficticia de skincare para explorar Framer: diseñé la landing en Figma y la llevé a un sitio funcional y responsive.", "v_type": "Proyecto personal", "v_role": "Diseño web y desarrollo en Framer", "v_tools": "Figma, Framer", "visit": "Visitar la web ↗", "s1_l": "(Sobre el proyecto)", "s1_big": "Nua es una marca basada en la <mark>simplicidad</mark>, lo natural y la frescura. El objetivo: un sitio minimalista que transmita pureza y confianza.", "s1_c1t": "Por qué", "s1_c1": "Quería aprender Framer de punta a punta: pasar de un diseño estático a un sitio publicado, con animaciones e interacciones reales.", "s1_c2t": "En 4 semanas", "s1_c2": "Desde la búsqueda de referencias hasta el sitio publicado, adaptado a compu, tablet y celular.", "y_l": "(Sistema gráfico)", "y_t": "Equilibrio y calma", "y_lead": "Una paleta de tonos suaves y naturales, y dos tipografías: una serif elegante y una sans serif moderna. Pasá el mouse para explorarlas.", "grad": "Degradé", "hover_type": "Pasá el mouse", "sc_l": "(La web)", "sc_t": "Navegala acá mismo", "sc_lead": "Es la web real: scrolleá dentro de la ventana para recorrerla y ver sus animaciones.", "ui_l": "(Componentes)", "ui_t": "Las piezas de la interfaz", "ui_lead": "Botones, etiquetas, tarjetas y detalles que forman el sistema. Arrastralos y tiralos.", "ui_reset": "Volver a soltar", "u_shop": "Comprar", "u_best": "Más vendido", "u_add": "Agregar al carrito", "u_learn": "Conocé más", "u_new": "Nuevo", "u_glow": "Glow naturally", "u_quote": "“Menos es más.”", "u_free": "Envío gratis", "co_l": "(Imagen)", "co_t": "Un universo natural", "co_lead": "Fotografía cálida, mucho aire y producto protagonista. Scrolleá para recorrerlo.", "c_glow": "Glow naturally with mindful skincare.", "c_q": "“Skincare doesn’t have to be complicated.”"}, "en": {"cat": "Web design · From Figma to Framer", "sub": "A fictional skincare brand to explore Framer: I designed the landing page in Figma and turned it into a working, responsive site.", "v_type": "Personal project", "v_role": "Web design & Framer build", "v_tools": "Figma, Framer", "visit": "Visit the website ↗", "s1_l": "(About the project)", "s1_big": "Nua is a brand built on <mark>simplicity</mark>, nature and freshness. The goal: a minimal website that conveys purity and trust.", "s1_c1t": "Why", "s1_c1": "I wanted to learn Framer end to end: going from a static design to a published site with real animations and interactions.", "s1_c2t": "In 4 weeks", "s1_c2": "From gathering references to the published site, adapted to desktop, tablet and mobile.", "y_l": "(Visual system)", "y_t": "Balance and calm", "y_lead": "A palette of soft, natural tones and two typefaces: an elegant serif and a modern sans serif. Hover to explore them.", "grad": "Gradient", "hover_type": "Hover me", "sc_l": "(The website)", "sc_t": "Browse it right here", "sc_lead": "This is the live site: scroll inside the window to explore it and see its animations.", "ui_l": "(Components)", "ui_t": "The pieces of the interface", "ui_lead": "Buttons, tags, cards and details that make up the system. Drag them and toss them around.", "ui_reset": "Drop again", "u_shop": "Shop now", "u_best": "Best seller", "u_add": "Add to cart", "u_learn": "Learn more", "u_new": "New", "u_glow": "Glow naturally", "u_quote": "“Less is more.”", "u_free": "Free shipping", "co_l": "(Imagery)", "co_t": "A natural universe", "co_lead": "Warm photography, plenty of space and the product front and center. Scroll to browse it.", "c_glow": "Glow naturally with mindful skincare.", "c_q": "“Skincare doesn’t have to be complicated.”"}}};document.addEventListener("click",e=>{const t=e.target.closest(".ds-type"); if(t) t.classList.toggle("on");});
+(function(){const d=document.getElementById("navScroll"); if(!d) return;
+  d.addEventListener("wheel",e=>{ const max=d.scrollHeight-d.clientHeight, dy=e.deltaY;
+    if((dy>0&&d.scrollTop<max-1)||(dy<0&&d.scrollTop>0)){ d.scrollTop=Math.max(0,Math.min(max,d.scrollTop+dy)); e.preventDefault(); e.stopPropagation(); } },{passive:false});})();
+window.PAGE.tick=function(){
+  const w=document.querySelector(".coll-wrap"); if(!w) return;
+  const r=w.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const p=Math.min(1,Math.max(0,-r.top/(w.offsetHeight-innerHeight)));
+  const cs=[...document.querySelectorAll(".cc")], n=cs.length, at=p*(n-1);
+  const step=Math.min(innerWidth*.26,360);
+  cs.forEach((c,i)=>{ const d=i-at, a=Math.abs(d);
+    c.style.transform=`translate3d(${d*step}px,${a*a*6}px,0) rotate(${d*5}deg) scale(${Math.max(.55,1-a*.14)})`;
+    c.style.opacity=a>3.2?0:1; c.style.zIndex=100-Math.round(a*10); });
+};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="assets/project.js"></script>
+<script src="assets/drop.js"></script>
+</body>
+</html>
