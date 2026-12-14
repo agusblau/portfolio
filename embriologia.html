@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cátedra de Embriología — Agustina Blau</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Portfolio de Agustina Blau, diseñadora UX/UI y multimedia en Buenos Aires.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cátedra de Embriología — Agustina Blau">
+<meta property="og:description" content="Portfolio de Agustina Blau, diseñadora UX/UI y multimedia en Buenos Aires.">
+<meta property="og:url" content="https://agustinablau-portfolio.vercel.app/embriologia.html">
+<meta property="og:image" content="https://agustinablau-portfolio.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;400;700;900&family=Open+Sans:wght@300;400;600&family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+:root{--pc:#F7A600;--pc-soft:#E8EEF7;--pc-strong:#C98400}
+/* ===== paleta del proyecto ===== */
+:root{--navy:#1D2554;--sky:#91BDE1;--sky2:#BDD7ED;--or:#F7A600;--peach:#FCCD8E;--off:#FAFAFA}
+.bit{font-family:'Bitter',serif}
+
+/* ===== HERO compuesto, de frente ===== */
+.hero-media{background:#EDF1F7}
+.hx{position:relative;aspect-ratio:16/10;overflow:hidden;isolation:isolate;container-type:inline-size}
+.hx-bg{position:absolute;inset:0;z-index:-1}
+.hx-bg i{position:absolute;display:block}
+.hx-bg .g1{inset:0;background:
+  radial-gradient(55% 60% at 6% 105%, rgba(29,37,84,.16), transparent 62%),
+  radial-gradient(45% 55% at 97% -6%, rgba(247,166,0,.20), transparent 62%),
+  radial-gradient(50% 60% at 72% 72%, rgba(145,189,225,.38), transparent 66%)}
+.hx-bg .dots{inset:0;background-image:radial-gradient(rgba(29,37,84,.13) 1.1px,transparent 1.2px);background-size:2.2% 3.5%;
+  -webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 85%)}
+.hx-bg .sh{width:14%;aspect-ratio:1}
+.hx-bg .s1{left:3%;bottom:4%;background:var(--sky);opacity:.32;border-radius:0 100% 0 0}
+.hx-bg .s2{left:17%;bottom:4%;width:7%;background:var(--peach);opacity:.55;border-radius:0 0 0 100%}
+.hx-bg .s3{right:3%;bottom:5%;width:15%;background:var(--or);opacity:.14;border-radius:100% 0 0 0}
+.hx-bg .s4{right:3%;bottom:5%;width:7.5%;background:var(--navy);opacity:.07}
+.hx-bg .ring{right:5%;top:7%;width:8.5%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(29,37,84,.13)}
+.hx-l{position:absolute;will-change:transform}
+.hx-l img{display:block;width:100%;height:auto}
+.hx .win{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(29,37,84,.08),0 30px 60px -20px rgba(29,37,84,.28),0 60px 120px -50px rgba(29,37,84,.35)}
+.hx .bar{height:clamp(14px,1.7vw,26px);display:flex;align-items:center;gap:5px;padding:0 1.2%;background:#F3F5F9;border-bottom:1px solid #E3E7EE}
+.hx .bar i{width:clamp(5px,.55vw,9px);aspect-ratio:1;border-radius:50%;background:#D3D9E3}
+.hx .bar span{margin-left:8px;font-size:clamp(7px,.7vw,11px);color:#8A93A8;white-space:nowrap}
+.hx-moodle{left:6%;top:12%;width:53%}
+.hx-bot{left:40%;top:27%;width:53%}
+.hx-head{left:4%;top:5%;width:31%}.hx-head .fl{box-shadow:0 24px 40px -18px rgba(29,37,84,.5)}
+.hx-tp{left:28%;top:58%;width:10.5%}.hx-tp .fl{box-shadow:0 26px 44px -16px rgba(29,37,84,.38)}
+.hx-logo{left:86.5%;top:17%;width:8%}.hx-logo .fl{box-shadow:0 20px 36px -14px rgba(29,37,84,.45)}
+.hx-btn{left:79%;top:71%}.hx-btn .fl{box-shadow:0 20px 34px -14px rgba(247,166,0,.6)}
+.hx-cards{left:46%;top:79%;width:32%}.hx-cards .mc{box-shadow:0 26px 44px -18px rgba(29,37,84,.4)}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hx .fl{animation:flt 6s ease-in-out infinite;font-size:1cqw;font-family:'Open Sans',sans-serif;color:var(--navy)}
+.hx-tp .fl{animation-delay:-1.5s}.hx-logo .fl{animation-delay:-3s}.hx-btn .fl{animation-delay:-4.2s}.hx-cards .fl{animation-delay:-2.2s}
+.hx-head .fl{font-size:.9cqw;background:var(--navy);color:#fff;border-radius:.9em;padding:1.1em 1.4em 1.2em;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.2em 1em}
+.hx-head small{grid-column:1/-1;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
+.hx-head b{font-size:2.6em;font-weight:900;line-height:1}
+.hx-head .pill{font-size:.7em;padding:.45em .9em;gap:.4em;margin-bottom:.3em}
+.hx-head .pill .ic{width:1.1em;height:1.1em}
+.hx-tp .tpc{font-size:.78cqw;border-radius:1.1em;background:#fff}
+.hx-tp .tpc-b{padding:1.1em}
+.hx-tp .tpc-b b{font-size:1.9em}
+.hx-tp .tpc-n{font-size:1.15em}
+.hx-tp .tpc-b small{font-size:.72em}
+.hx-tp .tpc-b hr{margin:.7em 0}
+.hx-tp .tpc-b p{font-size:.78em}
+.hx-tp .tpc-s{width:24%}
+.hx-tp .tpc-s span{height:3.4em;font-size:1.5em}
+.hx-logo .fl{background:#fff;border-radius:50%;padding:.6em}
+.hx-logo img{width:100%;display:block}
+.hx-btn .fl{background:var(--or);border-radius:999px;padding:.9em 1.5em;font-size:.95cqw;font-weight:600;white-space:nowrap;text-align:center}
+.hx-cards .fl{font-size:.8cqw;display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.mc{background:#fff;border:1px solid rgba(29,37,84,.12);border-radius:1em;padding:1em 1.1em 1.1em;display:grid;gap:.45em}
+.mc-i{width:2.2em;height:2.2em;border-radius:.6em;background:#EAF1F9;display:grid;place-items:center}
+.mc-i .ic{width:1.1em;height:1.1em}
+.mc small{font-size:.68em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9A6A00}
+.mc p{font-size:.86em;line-height:1.4}
+@media (max-width:700px){ .hx{aspect-ratio:4/3.2} .hx-moodle{left:3%;top:13%;width:62%} .hx-bot{left:33%;top:32%;width:64%} .hx-head{left:2%;top:3%;width:48%}
+  .hx-tp{left:18%;top:56%;width:17%} .hx-logo{left:84%;top:14%;width:12%} .hx-btn{left:62%;top:76%} .hx-cards{left:24%;top:80%;width:46%} }
+
+/* ===== capítulos ===== */
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chap{background:#fff;border-radius:18px;padding:22px 22px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;box-shadow:0 1px 0 var(--line);transition:background .5s var(--ease),color .5s,transform .6s var(--ease)}
+.chap .n{grid-column:1/-1;font-size:13px;color:var(--muted);margin-bottom:26px}
+.chap b{font-family:var(--display);font-size:clamp(24px,2.2vw,34px);letter-spacing:-.025em;font-weight:600}
+.chap small{grid-column:1;color:#5a5651;font-size:14px}
+.chap i{font-style:normal;grid-column:2;grid-row:2/4;align-self:end;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .6s var(--ease)}
+.chap:hover{background:var(--navy);color:#fff;transform:translateY(-4px)}
+.chap:hover small,.chap:hover .n{color:rgba(255,255,255,.65)}
+.chap:hover i{transform:translateY(4px);background:var(--or);color:var(--navy)}
+@media (max-width:800px){ .chapters{grid-template-columns:1fr} .chap .n{margin-bottom:10px} }
+.chap-open{font-family:'Bitter',serif;font-weight:900;font-size:clamp(90px,16vw,240px);line-height:.8;letter-spacing:-.04em;color:#ECE9E4;margin-bottom:18px;user-select:none}
+
+/* proceso */
+.ptl{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);counter-reset:s}
+.ptl li{padding:16px 14px 0 0;position:relative;display:grid;gap:6px}
+.ptl li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--or)}
+.ptl span{font-size:12px;color:var(--muted)}
+.ptl b{font-family:var(--display);font-weight:600;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.02em}
+.ptl p{font-size:14px;color:#5a5651;max-width:22ch}
+@media (max-width:700px){ .ptl{grid-template-columns:1fr 1fr;row-gap:22px} }
+
+/* análisis con puntos */
+.ana{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.ana-img{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(26,26,26,.4)}
+.ana-img img{width:100%;height:auto}
+.hs{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--or);color:var(--navy);font-weight:700;font-size:15px;
+  box-shadow:0 0 0 4px rgba(247,166,0,.28),0 8px 18px rgba(0,0,0,.25);transition:transform .45s var(--ease),background .3s}
+.hs::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--or);animation:pulse 2.2s ease-out infinite}
+.hs.on{transform:scale(1.25);background:#fff}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.ana-list{list-style:none;display:grid;gap:4px;position:sticky;top:110px}
+.ana-list li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px 16px;border-radius:14px;transition:background .4s,transform .5s var(--ease);cursor:default}
+.ana-list .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--navy);color:#fff;transition:background .3s,color .3s}
+.ana-list b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.ana-list p{color:#5a5651;font-size:15px;margin-top:4px}
+.ana-list li.on{background:#fff;transform:translateX(-6px)}
+.ana-list li.on .n{background:var(--or);color:var(--navy)}
+@media (max-width:900px){ .ana{grid-template-columns:1fr} .ana-list{position:static} }
+
+/* wireframe */
+.wf{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);align-items:start}
+.wf-txt{position:sticky;top:120px}
+.wf-txt .h2{margin-bottom:18px}
+.wf-list{list-style:none;margin-top:36px;display:grid;gap:0}
+.wf-list li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.wf-list .n{font-size:13px;color:var(--pc-strong);font-weight:600;padding-top:5px}
+.wf-list b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.wf-list p{color:#5a5651;margin-top:4px}
+.wf-img{background:#ECEAE7;border-radius:20px;padding:clamp(12px,2vw,28px)}
+.wf-img img{width:100%;height:auto;border-radius:10px;box-shadow:0 30px 60px -40px rgba(26,26,26,.5)}
+@media (max-width:900px){ .wf{grid-template-columns:1fr} .wf-txt{position:static} }
+
+/* moodboard */
+.mb{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.mb figure{position:relative;border-radius:18px;overflow:hidden;background:#fff;display:grid;place-items:center;padding:clamp(10px,1.4vw,20px) clamp(10px,1.4vw,20px) 64px}
+.mb img{width:100%;height:100%;object-fit:contain;transition:transform 1s var(--ease)}
+.mb figure:hover img{transform:scale(1.04)}
+.mb figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500}
+.mb figcaption i{font-style:normal;flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;transition:transform .5s var(--ease),background .3s}
+.mb figure:hover figcaption i{transform:translateX(4px);background:var(--or);color:var(--navy)}
+.mb-a{grid-column:span 4}.mb-b{grid-column:span 2}.mb-c,.mb-d,.mb-e{grid-column:span 2}
+.mb-a{background:#FFF4DE!important}
+@media (max-width:800px){ .mb{grid-template-columns:1fr 1fr} .mb-a{grid-column:1/-1} .mb-b,.mb-c,.mb-d,.mb-e{grid-column:span 1} .mb figcaption{font-size:12.5px} }
+
+/* prototipo que se recorre */
+.sc-col{width:min(1100px,100%);display:grid;gap:14px}
+.sc-hint{text-align:center}
+.scroller-view{height:min(68vh,680px)}
+
+/* implementación */
+.browser video{width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips > span{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 1px 0 var(--line)}
+.chips .ic{color:var(--pc-strong)}
+.chips b{font-weight:500}
+
+/* ===== SISTEMA DE DISEÑO (fondo azul) ===== */
+.ds{margin-top:clamp(90px,11vw,170px);background:#E9EEF6;color:var(--navy);border-radius:32px;margin-left:clamp(6px,1vw,14px);margin-right:clamp(6px,1vw,14px);position:relative;overflow:hidden}
+.ds::before{content:"";position:absolute;right:-8%;top:-10%;width:42%;aspect-ratio:1;border-radius:0 0 0 100%;background:var(--sky);opacity:.18;pointer-events:none}
+.ds-in{padding:clamp(70px,9vw,140px) var(--pad);position:relative}
+.ds .eyebrow .mono,.ds .lead,.ds .ds-h p{color:rgba(29,37,84,.62)}
+.ds .chap-open{color:rgba(29,37,84,.055)}
+.pz{display:flex;flex-wrap:wrap;gap:10px}
+.pz span{background:#fff;border:1px solid rgba(29,37,84,.1);border-radius:999px;padding:10px 18px;font-size:15px}
+.ds-block{margin-top:clamp(64px,8vw,120px)}
+.ds-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(29,37,84,.14)}
+.ds-h p{font-size:15px}
+
+/* paleta */
+.ds-pal{display:flex;gap:10px;height:clamp(260px,28vw,380px)}
+.dsw{flex:1 1 0;min-width:0;border-radius:18px;background:var(--c);color:var(--f);text-align:left;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:flex-grow .8s var(--ease)}
+.dsw[style*="#FAFAFA"]{box-shadow:inset 0 0 0 1px rgba(29,37,84,.12)}
+.dsw b{font-family:'Bitter',serif;font-size:clamp(16px,1.5vw,22px);font-weight:700;white-space:nowrap}
+.dsw small{font-family:'Open Sans',sans-serif;font-size:14px;opacity:.8;margin-top:2px}
+.dsw .u{font-family:'Open Sans',sans-serif;font-size:15px;line-height:1.25;max-width:20ch;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .7s var(--ease);margin-bottom:auto}
+.dsw:hover{flex-grow:2.6}
+.dsw:hover .u{opacity:1;transform:none}
+.dsw .ok{position:absolute;top:14px;right:14px;background:var(--accent);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;opacity:0;transition:opacity .3s}
+.dsw.copied .ok{opacity:1}
+@media (max-width:800px){ .ds-pal{flex-direction:column;height:auto} .dsw{min-height:84px;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap} .dsw .u{opacity:1;transform:none;order:3;flex-basis:100%;margin:0} .dsw:hover{flex-grow:1} }
+
+/* tipografía */
+.ds-type{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.tcard{background:#fff;box-shadow:0 1px 0 rgba(29,37,84,.08);color:var(--navy);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:360px}
+.tc-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tc-top .mono{color:#7a819d}
+.tc-name{font-weight:600;font-size:15px}
+.tc-aa{font-size:clamp(90px,10vw,170px);line-height:.85;letter-spacing:-.03em;transition:font-weight .4s}
+.t-bitter .tc-aa,.t-bitter .tc-sample{font-family:'Bitter',serif;font-weight:700}
+.t-open .tc-aa,.t-open .tc-sample{font-family:'Open Sans',sans-serif;font-weight:400}
+.t-bitter{background:var(--or)}
+.t-bitter .tc-top .mono{color:rgba(29,37,84,.7)}
+.tc-w{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tc-w button{border:1px solid rgba(29,37,84,.2);border-radius:999px;padding:6px 12px;font-size:13px;transition:background .3s,color .3s}
+.tc-w button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tc-sample{font-size:clamp(18px,1.6vw,24px);line-height:1.2;outline:none;border-top:1px dashed rgba(29,37,84,.25);padding-top:12px;transition:font-weight .4s}
+@media (max-width:900px){ .ds-type{grid-template-columns:1fr} .tcard{min-height:0} }
+
+/* íconos */
+.ds-icons{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.dic{aspect-ratio:4/3;border-radius:16px;background:#fff;border:1px solid rgba(29,37,84,.06);display:grid;place-items:center;align-content:center;gap:10px;color:var(--navy);transition:background .4s,color .4s,transform .5s var(--ease)}
+.dic small{font-size:11px;opacity:.55;font-family:'Open Sans',sans-serif}
+.dic:hover{background:var(--peach);color:var(--navy);transform:translateY(-4px)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:800px){ .ds-icons{grid-template-columns:repeat(4,1fr)} }
+
+/* componentes */
+.cp-filter{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;margin-bottom:16px;box-shadow:0 1px 0 rgba(29,37,84,.08)}
+.cp-filter button{color:var(--navy);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background .35s,color .35s}
+.cp-filter button.on{background:var(--navy);color:#fff}
+.cp{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(130px,auto);gap:12px;font-family:'Open Sans',sans-serif;color:var(--navy)}
+.x-head{grid-column:1/3;grid-row:1}.x-btns{grid-column:3;grid-row:1}.x-logo{grid-column:4;grid-row:1}.x-tp{grid-column:1;grid-row:2/4}.x-acc{grid-column:2/4;grid-row:2}.x-modes{grid-column:4;grid-row:2/4}.x-mat{grid-column:2;grid-row:3}.x-input{grid-column:3;grid-row:3}.x-chat{grid-column:1/5;grid-row:4}
+.x{position:relative;background:#fff;border-radius:20px;padding:18px;box-shadow:0 1px 0 rgba(29,37,84,.08);display:flex;flex-direction:column;justify-content:center;gap:10px;transition:opacity .5s,filter .5s,transform .6s var(--ease)}
+.cp.f-campus [data-p=bot],.cp.f-bot [data-p=campus]{opacity:.18;filter:grayscale(1)}
+.btn-n,.btn-o{transition:opacity .5s,filter .5s,transform .4s var(--ease),box-shadow .4s}
+.cp.pre .x{opacity:0}
+.x-head{grid-column:1/3;background:var(--navy);color:#fff;justify-content:flex-end}
+.x-head small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.x-head b{font-size:clamp(34px,3.4vw,52px);font-weight:900;line-height:1}
+.pill{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;background:var(--peach);color:var(--navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.x-btns{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:8px}
+.btn-g{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(29,37,84,.2);display:grid;place-items:center}
+.btn-n,.btn-o{white-space:nowrap;display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:12px 18px;font-weight:600;font-size:14px;transition:transform .4s var(--ease),box-shadow .4s}
+.btn-n{background:var(--navy);color:#fff}
+.btn-o{background:var(--or);color:var(--navy)}
+.btn-n:hover,.btn-o:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(29,37,84,.45)}
+.x-tp{background:#fff}
+.tpc{display:flex;border-radius:16px;overflow:hidden;background:#FAFAFA;border:1px solid rgba(29,37,84,.08);box-shadow:0 1px 0 rgba(29,37,84,.08);flex:1;cursor:default}
+.tpc-b{flex:1;padding:16px;display:flex;flex-direction:column;gap:2px}
+.tpc-b b{font-size:28px;font-weight:900;line-height:1}
+.tpc-n{font-size:18px;font-weight:700}
+.tpc-b small{font-size:12px;opacity:.65;margin-top:4px}
+.tpc-b hr{border:0;border-top:1px solid rgba(29,37,84,.12);margin:10px 0}
+.tpc-b p{font-size:13px;line-height:1.4;opacity:.8}
+.tpc-s{width:22%;background:var(--sky2);position:relative}
+.tpc-s span{position:absolute;top:0;left:0;right:0;height:56px;background:var(--sky);display:grid;place-items:center;font-family:'Bitter',serif;font-weight:900;font-size:22px;transition:height .7s var(--ease)}
+.x-acc{background:#fff}
+.acc{display:flex;gap:12px;align-items:center;text-align:left;width:100%;cursor:default}
+.acc-i{width:36px;height:36px;border-radius:10px;background:var(--peach);display:grid;place-items:center;flex:0 0 auto}
+.acc b{font-size:19px;font-weight:700;flex:1}
+.acc-c{width:32px;height:32px;border-radius:50%;background:#EEF2F8;display:grid;place-items:center;flex:0 0 auto}
+.acc-c svg{display:block}
+.acc:not(.open) .acc-c{transform:rotate(180deg)}
+.acc-d{font-size:14px;line-height:1.5;padding-left:48px;max-height:90px;overflow:hidden;transition:max-height .6s var(--ease),opacity .4s}
+.acc:not(.open) + .acc-d{max-height:0;opacity:0}
+.x-modes{gap:8px;background:#F4F7FB}
+.km{display:flex;gap:10px;align-items:center;border:1px solid rgba(29,37,84,.14);border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600;background:#fff;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.km.on{background:#FFF1D1;border-color:var(--or);transform:translateX(4px)}
+.x-mat{background:#fff}
+.mat{border:1.5px solid rgba(29,37,84,.12);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px;transition:border-color .4s,box-shadow .4s}
+.mat-i{width:36px;height:36px;border-radius:10px;background:var(--peach);display:grid;place-items:center;margin-bottom:8px}
+.mat-a{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.mat b{grid-column:1/-1;font-size:17px;font-weight:700}
+.mat small{grid-column:1/-1;font-size:12.5px;opacity:.65}
+.mat:hover{border-color:var(--navy);box-shadow:0 12px 24px -14px rgba(29,37,84,.5)}
+.mat:hover .mat-a{transform:translateX(4px)}
+.x-logo{background:#fff;align-items:center;text-align:center;gap:4px}
+.x-logo img{width:64px;animation:spin 26s linear infinite}
+.x-logo b{font-size:22px;font-weight:700}
+.x-logo small{font-size:12px;opacity:.65}
+@keyframes spin{to{transform:rotate(360deg)}}
+.x-chat{background:#DCE9F5;gap:8px}
+.bub{max-width:min(86%,520px);border-radius:14px;padding:10px 13px;font-size:13px;line-height:1.4}
+.bub.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.bub.bot{align-self:flex-start;background:#fff;display:flex;gap:8px;align-items:flex-start;border-bottom-left-radius:4px}
+.bub.bot img{width:22px;height:22px;flex:0 0 auto}
+.typing{align-self:flex-start;display:flex;gap:5px;background:#fff;border-radius:999px;padding:10px 12px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--navy);animation:dot 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.x-input{background:#fff}
+.inp{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid rgba(29,37,84,.14);border-radius:16px;padding:10px 10px 10px 16px;font-size:14px;color:#8892B0}
+.inp i{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;transform:rotate(-90deg);flex:0 0 auto}
+@media (max-width:900px){ .cp{grid-template-columns:1fr 1fr} .cp .x{grid-column:auto!important;grid-row:auto!important} .cp .x-head,.cp .x-chat,.cp .x-acc,.cp .x-input{grid-column:1/-1!important} }
+
+/* ===== EmbrioBot ===== */
+.bot-hero{background:linear-gradient(135deg,#1F2550,#2B3470);border-radius:22px;padding:clamp(16px,4vw,64px)}
+.bot-hero .browser{box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.stk-wrap{height:320vh;position:relative}
+.stk-sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(200px,1fr) 3.4fr;gap:clamp(20px,3vw,48px);align-items:center;padding:80px var(--pad) 40px}
+.stk-labels{list-style:none;display:grid;gap:6px;align-self:center}
+.stk-labels li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:14px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .5s}
+.stk-labels li .n{font-size:12px;color:var(--muted);padding-top:6px}
+.stk-labels li .t{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.02em}
+.stk-labels li .d{grid-column:2;font-size:14px;color:#5a5651;max-height:0;overflow:hidden;transition:max-height .6s var(--ease),margin .6s var(--ease)}
+.stk-labels li.on{opacity:1}
+.stk-labels li.on .n{color:#C98400}
+.stk-labels li.on .d{max-height:80px;margin-top:6px}
+.stk-stage{position:relative;overflow:hidden;border-radius:24px;height:min(78vh,calc((100vw - 2*var(--pad))*.68*.72));width:100%}
+.stk-card{position:absolute;inset:0;border-radius:24px;background:var(--bg);padding:clamp(12px,2vw,28px);display:grid;place-items:center;box-shadow:0 -20px 60px -40px rgba(29,37,84,.5)}
+.stk-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0d1230;opacity:var(--dim,0);pointer-events:none}
+.stk-card img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 50px -30px rgba(29,37,84,.5)}
+@media (max-width:800px){
+  .stk-wrap{height:280vh}
+  .stk-sticky{grid-template-columns:1fr;align-content:center;gap:16px;padding:70px var(--pad) 24px}
+  .stk-labels{grid-auto-flow:column;gap:8px}
+  .stk-labels li{grid-template-columns:1fr;border-top:2px solid var(--line);padding:8px 0}
+  .stk-labels li.on{border-color:var(--ink)}
+  .stk-labels li .n,.stk-labels li .d{display:none}
+  .stk-labels li .t{font-size:15px}
+  .stk-stage{height:min(62vh,calc((100vw - 2*var(--pad))*.75))}
+}
+
+</style>
+</head>
+<body>
+<div class="fade"></div>
+<div class="cursor"><span></span></div>
+<header class="nav">
+  <a href="index.html" class="logo pillbox">Agustina Blau<i>✶</i></a>
+  <div class="lang pillbox" role="group" aria-label="Idioma / Language"><i></i><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+  <a href="index.html#proyectos" class="crumb"><i>←</i><span data-i18n="all_work"></span></a>
+  <p class="cat mono"><span class="dot"></span><span data-i18n="cat"></span></p>
+  <h1 class="display"><span class="ln" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">Cátedra de Embriología</span></span></h1>
+  <p class="sub" data-i18n="sub"></p>
+  <div class="meta">
+    <div><span class="mono" data-i18n="f_client"></span><span data-i18n="v_client"></span></div>
+    <div><span class="mono" data-i18n="f_role"></span><span data-i18n="v_role"></span></div>
+    <div><span class="mono" data-i18n="f_year"></span>2026</div>
+    <div><span class="mono" data-i18n="f_tools"></span><span data-i18n="v_tools"></span></div>
+  </div>
+  <div class="hero-media"><div class="hx" aria-label="Campus virtual y EmbrioBot">
+  <div class="hx-bg"><i class="g1"></i><i class="g2"></i><i class="dots"></i>
+    <i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="ring"></i></div>
+  <div class="hx-l hx-moodle" data-d="10"><div class="win"><div class="bar"><i></i><i></i><i></i><span>campus.fmed.uba.ar · Embriología</span></div><img src="img/moodle/h-m-tps.webp" alt="Campus virtual rediseñado"></div></div>
+  <div class="hx-l hx-bot" data-d="22"><div class="win"><div class="bar"><i></i><i></i><i></i><span>embriobot</span></div><img src="img/chatbot/wf-hi.webp" alt="EmbrioBot"></div></div>
+  <div class="hx-l hx-head" data-d="34"><div class="fl"><small>Unidad Académica de Embriología · Facultad de Medicina, UBA</small><b class="bit">Embriología</b><span class="pill"><svg class="ic " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Segundo cuatrimestre 2026</span></div></div>
+  <div class="hx-l hx-tp" data-d="40"><div class="fl tpc"><div class="tpc-b"><b class="bit">TP1</b><span class="bit tpc-n">Fecundación</span><small>3 videos / 4 ejercicios</small><hr><p>Fusión de las gametas y comienzo de un nuevo organismo.</p></div><div class="tpc-s"><span>1</span></div></div></div>
+  <div class="hx-l hx-logo" data-d="46"><div class="fl"><img src="img/chatbot/logo.png" alt=""></div></div>
+  <div class="hx-l hx-btn" data-d="38"><div class="fl">+ Nueva conversación</div></div>
+  <div class="hx-l hx-cards" data-d="30"><div class="fl">
+    <div class="mc"><span class="mc-i"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><small>Explicame</small><p>Explicame la gastrulación como si recién empezara Embriología.</p></div>
+    <div class="mc"><span class="mc-i"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span><small>Evaluame</small><p>Haceme 5 preguntas de opción múltiple sobre la 1.ª semana.</p></div></div></div>
+</div></div>
+</section><section class="sec split">
+  <p class="mono muted rv" data-i18n="s1_l"></p>
+  <div>
+    <p class="big rv" data-i18n="s1_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="s1_c1t"></span></h4><p data-i18n="s1_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="s1_c2t"></span></h4><p data-i18n="s1_c2"></p></div>
+    </div>
+  </div>
+</section><section class="sec" id="cap1">
+  <div class="chap-open rv"><span>01</span></div>
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="c1_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="c1_t"></h2><p class="lead muted rv" data-i18n="c1_lead"></p></div>
+  <ol class="ptl rv"><li><span>01</span><b data-i18n="p1"></b><p data-i18n="p1d"></p></li><li><span>02</span><b data-i18n="p2"></b><p data-i18n="p2d"></p></li><li><span>03</span><b data-i18n="p3"></b><p data-i18n="p3d"></p></li><li><span>04</span><b data-i18n="p4"></b><p data-i18n="p4d"></p></li><li><span>05</span><b data-i18n="p5"></b><p data-i18n="p5d"></p></li></ol>
+</section>
+<section class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="a_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="a_t"></h2><p class="lead muted rv" data-i18n="a_lead"></p></div>
+  <div class="ana">
+    <div class="ana-img rv"><img src="img/moodle/original.webp" alt="Interfaz original del campus" loading="lazy"><button class="hs" data-i="1" style="left:9%;top:30%" aria-label="1">1</button><button class="hs" data-i="2" style="left:47%;top:55%" aria-label="2">2</button><button class="hs" data-i="3" style="left:40%;top:15%" aria-label="3">3</button><button class="hs" data-i="4" style="left:94%;top:42%" aria-label="4">4</button></div>
+    <ol class="ana-list"><li data-i="1"><span class="n">1</span><div><b data-i18n="h1"></b><p data-i18n="h1d"></p></div></li><li data-i="2"><span class="n">2</span><div><b data-i18n="h2"></b><p data-i18n="h2d"></p></div></li><li data-i="3"><span class="n">3</span><div><b data-i18n="h3"></b><p data-i18n="h3d"></p></div></li><li data-i="4"><span class="n">4</span><div><b data-i18n="h4"></b><p data-i18n="h4d"></p></div></li></ol>
+  </div>
+</section><section class="sec">
+  <div class="wf">
+    <div class="wf-txt"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="w_l"></span></div><h2 class="h2 display rv" data-i18n="w_t"></h2><p class="lead muted rv" data-i18n="w_lead"></p><ol class="wf-list"><li class="rv"><span class="n">01</span><div><b data-i18n="w1"></b><p data-i18n="w1d"></p></div></li><li class="rv"><span class="n">02</span><div><b data-i18n="w2"></b><p data-i18n="w2d"></p></div></li><li class="rv"><span class="n">03</span><div><b data-i18n="w3"></b><p data-i18n="w3d"></p></div></li></ol></div>
+    <div class="wf-img rv"><img src="img/moodle/wireframe.webp" alt="Wireframe del rediseño" loading="lazy"></div>
+  </div>
+</section><section class="sec split">
+  <p class="mono muted rv" data-i18n="pr_l"></p>
+  <div>
+    <p class="big rv" data-i18n="pr_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="pr_c1t"></span></h4><p data-i18n="pr_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="pr_c2t"></span></h4><p data-i18n="pr_c2"></p></div>
+    </div>
+  </div>
+</section>
+<div class="scroller-wrap">
+  <div class="scroller-sticky"><div class="sc-col">
+    <p class="mono muted sc-hint" data-i18n="pr_hint"></p>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>prototipo · Claude</span></div>
+      <div class="scroller-view"><img src="img/moodle/propuesta.webp" alt="Propuesta final prototipada con Claude" loading="lazy"></div></div>
+  </div></div>
+</div><section class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="im_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="im_t"></h2><p class="lead muted rv" data-i18n="im_lead"></p></div>
+  <div class="browser rv"><div class="bar"><i></i><i></i><i></i><span>campus.fmed.uba.ar/course/view.php</span></div><video src="img/moodle/campus.mp4" poster="img/moodle/campus-poster.webp" data-auto loop muted playsinline></video></div>
+  <div class="chips rv"><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><b data-i18n="im1"></b></span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><b data-i18n="im2"></b></span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><b data-i18n="im3"></b></span></div>
+</section><section class="ds" id="cap2">
+  <div class="ds-in">
+    <div class="chap-open rv"><span>02</span></div>
+    <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="c2_l"></span></div>
+    <div class="sec-head"><h2 class="h2 display rv" data-i18n="c2_t"></h2><p class="lead rv" data-i18n="c2_lead"></p></div>
+    <div class="pz rv"><span data-i18n="pz1"></span><span data-i18n="pz2"></span><span data-i18n="pz3"></span></div>
+    <div class="ds-block"><div class="ds-h"><h3 class="h3 display rv" data-i18n="col_l"></h3><p class="rv" data-i18n="col_hint"></p></div><div class="ds-pal"><button class="dsw" style="--c:#1D2554;--f:#fff" data-hex="#1D2554" data-cursor="copy"><span class="ok" data-i18n="copied"></span><span class="u" data-i18n="cu1"></span><b data-i18n="cn1"></b><small>#1D2554</small></button><button class="dsw" style="--c:#91BDE1;--f:#1D2554" data-hex="#91BDE1" data-cursor="copy"><span class="ok" data-i18n="copied"></span><span class="u" data-i18n="cu2"></span><b data-i18n="cn2"></b><small>#91BDE1</small></button><button class="dsw" style="--c:#BDD7ED;--f:#1D2554" data-hex="#BDD7ED" data-cursor="copy"><span class="ok" data-i18n="copied"></span><span class="u" data-i18n="cu3"></span><b data-i18n="cn3"></b><small>#BDD7ED</small></button><button class="dsw" style="--c:#F7A600;--f:#1D2554" data-hex="#F7A600" data-cursor="copy"><span class="ok" data-i18n="copied"></span><span class="u" data-i18n="cu4"></span><b data-i18n="cn4"></b><small>#F7A600</small></button><button class="dsw" style="--c:#FCCD8E;--f:#1D2554" data-hex="#FCCD8E" data-cursor="copy"><span class="ok" data-i18n="copied"></span><span class="u" data-i18n="cu5"></span><b data-i18n="cn5"></b><small>#FCCD8E</small></button><button class="dsw" style="--c:#FAFAFA;--f:#1D2554" data-hex="#FAFAFA" data-cursor="copy"><span class="ok" data-i18n="copied"></span><span class="u" data-i18n="cu6"></span><b data-i18n="cn6"></b><small>#FAFAFA</small></button></div></div>
+    <div class="ds-block"><div class="ds-h"><h3 class="h3 display rv" data-i18n="ty_l"></h3><p class="rv" data-i18n="ty_hint"></p></div><div class="ds-type">
+  <div class="tcard t-bitter rv">
+    <div class="tc-top"><span class="mono" data-i18n="ty1"></span><span class="tc-name">Bitter</span></div>
+    <div class="tc-aa">Aa</div>
+    <div class="tc-w"><button data-w="900">Black</button><button data-w="700" class="on">Bold</button><button data-w="400">Regular</button><button data-w="300">Light</button></div>
+    <p class="tc-sample" contenteditable="true" spellcheck="false" data-i18n="ty_sample"></p>
+  </div>
+  <div class="tcard t-open rv">
+    <div class="tc-top"><span class="mono" data-i18n="ty2"></span><span class="tc-name">Open Sans</span></div>
+    <div class="tc-aa">Aa</div>
+    <div class="tc-w"><button data-w="600">SemiBold</button><button data-w="400" class="on">Regular</button><button data-w="300">Light</button></div>
+    <p class="tc-sample" contenteditable="true" spellcheck="false">Explicame la gastrulación.</p>
+  </div>
+</div></div>
+    <div class="ds-block"><div class="ds-h"><h3 class="h3 display rv" data-i18n="ic_l"></h3><p class="rv" data-i18n="ic_hint"></p></div><div class="ds-icons rv"><span class="dic" title="book-open"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><small>book-open</small></span><span class="dic" title="clock"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><small>clock</small></span><span class="dic" title="book"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><small>book</small></span><span class="dic" title="edit"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><small>edit</small></span><span class="dic" title="check-square"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><small>check-square</small></span><span class="dic" title="play-circle"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><small>play-circle</small></span><span class="dic" title="layers"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><small>layers</small></span><span class="dic" title="download"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><small>download</small></span><span class="dic" title="calendar"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><small>calendar</small></span><span class="dic" title="mic"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg><small>mic</small></span><span class="dic" title="clipboard"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><small>clipboard</small></span><span class="dic" title="message-circle"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><small>message-circle</small></span><span class="dic" title="image"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><small>image</small></span><span class="dic" title="search"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><small>search</small></span><span class="dic" title="arrow-right"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><small>arrow-right</small></span><span class="dic" title="help-circle"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><small>help-circle</small></span></div></div>
+    <div class="ds-block"><div class="ds-h"><h3 class="h3 display rv" data-i18n="cp_l"></h3><p class="rv" data-i18n="cp_hint"></p></div><div class="cp-filter rv"><button class="on" data-f="all" data-i18n="f_all"></button><button data-f="campus" data-i18n="f_campus"></button><button data-f="bot" data-i18n="f_bot"></button></div>
+<div class="cp pre">
+  <div class="x x-head" data-p="campus"><small data-i18n="x_unit"></small><b class="bit">Embriología</b><span class="pill"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span data-i18n="x_term"></span></span></div>
+  <div class="x x-btns" data-p="both"><span class="btn-n" data-p="campus"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="x_pdf"></span></span><span class="btn-o" data-p="bot">+ <span data-i18n="k_new"></span></span><span class="btn-g"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+  <div class="x x-tp" data-p="campus">
+    <div class="tpc"><div class="tpc-b"><b class="bit">TP1</b><span class="bit tpc-n">Fecundación</span><small data-i18n="x_tp_meta"></small><hr><p data-i18n="x_tp_d"></p></div><div class="tpc-s"><span>1</span></div></div></div>
+  <div class="x x-acc" data-p="campus">
+    <div class="acc open"><span class="acc-i"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><b class="bit" data-i18n="x_cond"></b><span class="acc-c"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></span></div>
+    <p class="acc-d" data-i18n="x_cond_d"></p></div>
+  <div class="x x-modes" data-p="bot">
+    <span class="km on"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="km1"></span></span><span class="km"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><span data-i18n="km2"></span></span><span class="km"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span data-i18n="km3"></span></span><span class="km"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="km4"></span></span></div>
+  <div class="x x-mat" data-p="campus">
+    <div class="mat"><span class="mat-i"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="mat-a"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><b class="bit" data-i18n="x_mat"></b><small data-i18n="x_mat_d"></small></div></div>
+  <div class="x x-logo" data-p="bot"><img src="img/chatbot/logo.png" alt=""><b class="bit">EmbrioBot</b><small data-i18n="k_tutor"></small></div>
+  <div class="x x-chat" data-p="bot"><p class="bub me" data-i18n="k_msg"></p><p class="bub bot"><img src="img/chatbot/logo.png" alt=""><span data-i18n="k_bot"></span></p><span class="typing"><i></i><i></i><i></i></span></div>
+  <div class="x x-input" data-p="bot"><div class="inp"><span data-i18n="k_input"></span><i><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div></div>
+</div></div>
+  </div>
+</section><section class="sec" id="cap3">
+  <div class="chap-open rv"><span>03</span></div>
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="c3_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="c3_t"></h2><p class="lead muted rv" data-i18n="c3_lead"></p></div>
+  <div class="bot-hero rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>embriobot · prototipo</span></div><video src="img/chatbot/proto-hq.mp4" poster="img/chatbot/poster-hq.webp" data-auto loop muted playsinline></video></div></div>
+</section>
+<section class="sec split">
+  <p class="mono muted rv" data-i18n="s1_l"></p>
+  <div>
+    <p class="big rv" data-i18n="b_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="b_c1t"></span></h4><p data-i18n="b_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="b_c2t"></span></h4><p data-i18n="b_c2"></p></div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-bottom:0"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="e_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="e_t"></h2><p class="lead muted rv" data-i18n="e_lead"></p></div></section>
+<div class="stk-wrap"><div class="stk-sticky"><ul class="stk-labels"><li data-i="0"><span class="n">01</span><span class="t" data-i18n="e1"></span><span class="d" data-i18n="e1d"></span></li><li data-i="1"><span class="n">02</span><span class="t" data-i18n="e2"></span><span class="d" data-i18n="e2d"></span></li><li data-i="2"><span class="n">03</span><span class="t" data-i18n="e3"></span><span class="d" data-i18n="e3d"></span></li></ul><div class="stk-stage"><div class="stk-card" style="--bg:#DCE9F5"><img src="img/chatbot/wf-lo.webp" alt="" loading="lazy"></div><div class="stk-card" style="--bg:#F4E6C8"><img src="img/chatbot/wf-mid.webp" alt="" loading="lazy"></div><div class="stk-card" style="--bg:#1D2554"><img src="img/chatbot/wf-hi.webp" alt="" loading="lazy"></div></div></div></div><section class="sec split">
+  <p class="mono muted rv" data-i18n="end_l"></p>
+  <div>
+    <p class="big rv" data-i18n="end_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="end_c1t"></span></h4><p data-i18n="end_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="end_c2t"></span></h4><p data-i18n="end_c2"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="next" href="servigraff.html" data-cursor="view">
+  <span class="mono" data-i18n="next"></span>
+  <h2 class="display">Servigraff <i>→</i></h2>
+  <div class="row"><span data-i18n="rights"></span><span>Buenos Aires, AR</span></div>
+</a>
+<script>window.PAGE={T:{"es": {"cat": "Facultad de Medicina, UBA · UX/UI · Sistema de diseño", "sub": "Dos productos para la misma cátedra: el rediseño del campus virtual y un tutor con IA, unidos por un mismo sistema de diseño.", "v_client": "Unidad Académica de Embriología, Facultad de Medicina, UBA", "v_role": "UX/UI, sistema de diseño, prototipado e implementación", "v_tools": "Figma, Claude, HTML y CSS", "s1_l": "(El encargo)", "s1_big": "La cátedra quería mejorar cómo estudian sus alumnos. Diseñé <mark>dos productos con un solo sistema</mark>: el campus donde cursan y un tutor que los acompaña fuera del aula.", "s1_c1t": "Campus virtual", "s1_c1": "Rediseño de la cursada en Moodle: de una lista larga de links a una interfaz ordenada por trabajos prácticos.", "s1_c2t": "EmbrioBot", "s1_c2": "Un tutor con IA que explica, pregunta y evalúa. Por ahora funciona por separado del campus, con la misma identidad.", "ch_1": "Campus virtual", "ch_1d": "Análisis, wireframe, moodboard, prototipo e implementación", "ch_2": "Sistema de diseño", "ch_2d": "Colores, tipografías, íconos y componentes", "ch_3": "EmbrioBot", "ch_3d": "Tutor con IA de Embriología Humana", "c1_l": "(01 — Campus virtual)", "c1_t": "Rediseño del campus en Moodle", "c1_lead": "Así trabajé, paso a paso.", "p1": "Análisis", "p2": "Reorganización", "p3": "Moodboard", "p4": "Prototipo con IA", "p5": "Implementación", "a_l": "(Paso 1 · Análisis)", "a_t": "Una interfaz vieja y difícil de recorrer", "a_lead": "Revisé la cursada tal como la veían los alumnos. Pasá el mouse por los números.", "h1": "Índice interminable", "h1d": "La barra lateral repite decenas de links con el mismo peso y el texto cortado.", "h2": "Todo es una lista", "h2d": "Videos, PDFs y ejercicios aparecen como links iguales, sin agrupar por tipo.", "h3": "Lo importante queda chico", "h3d": "La descripción del TP está en cursiva y en letra chica, perdida al principio.", "h4": "Fondo que compite", "h4d": "El patrón de íconos le quita protagonismo al contenido y cansa la vista.", "w_l": "(Paso 2 · Reorganización)", "w_t": "Ordenar antes de decorar", "w_lead": "En el wireframe definí la estructura, sin color ni estilo.", "w1": "Bloques desplegables", "w1d": "Condiciones, programa y trabajos prácticos en secciones que se abren y se cierran.", "w2": "Un TP, una tarjeta", "w2d": "Cada trabajo práctico se vuelve una tarjeta que lleva a su propia página.", "w3": "Accesos claros", "w3d": "Dentro del TP, el material de estudio y la autoevaluación tienen sus propias tarjetas.", "mb_l": "(Paso 3 · Moodboard)", "mb_t": "Referencias que marcaron el estilo", "mb_lead": "Junté ejemplos de interfaces educativas y tarjetas. De cada uno me llevé una idea.", "mb1": "Número y franja de color: la base de las tarjetas de TP", "mb2": "Un color por materia", "mb3": "Formas geométricas simples", "mb4": "Azul profundo con contraste", "mb5": "Fondos suaves y mucho aire", "pr_l": "(Paso 4 · Prototipo con IA)", "pr_big": "Con el wireframe y el moodboard fui a Claude para <mark>prototipar rápido y ver cómo quedaba</mark> la interfaz completa antes de programarla.", "pr_c1t": "Para qué la usé", "pr_c1": "Probar variantes de color, jerarquía y tarjetas en minutos, con el contenido real de la cátedra.", "pr_c2t": "Qué decidí yo", "pr_c2": "La estructura, el sistema visual y qué variante seguía. La IA aceleró, el criterio fue de diseño.", "pr_hint": "La propuesta final, completa. Seguí bajando para recorrerla.", "im_l": "(Paso 5 · Implementación)", "im_t": "Funcionando en el campus real", "im_lead": "Lo implementé con código dentro de Moodle. Así se ve hoy la cursada.", "im1": "HTML y CSS dentro de Moodle", "im2": "Sin cambiar la plataforma", "im3": "13 TPs con su propia página", "c2_l": "(02 — Sistema de diseño)", "c2_t": "Un sistema, dos productos", "c2_lead": "Las mismas decisiones visuales sostienen el campus y el chatbot. Por eso se sienten parte de la misma cátedra.", "pz1": "Limpia y moderna", "pz2": "Pensada para un entorno universitario", "pz3": "Coherente entre plataformas", "col_l": "Paleta", "col_hint": "Pasá el mouse para ver el uso. Tocá para copiar.", "cn1": "Azul profundo", "cu1": "Títulos, encabezados y botones principales", "cn2": "Celeste", "cu2": "Franjas de TP y acentos", "cn3": "Celeste claro", "cu3": "Fondos de tarjetas y estados", "cn4": "Naranja", "cu4": "Acción principal y destacados", "cn5": "Durazno", "cu5": "Íconos y etiquetas suaves", "cn6": "Fondo", "cu6": "Base de las dos interfaces", "ty_l": "Tipografía", "ty_hint": "Pasá el mouse por los pesos. El texto de muestra se puede editar.", "ty1": "Títulos · las dos plataformas", "ty2": "Texto · las dos plataformas", "p1d": "Detecté qué fallaba en la interfaz original.", "p2d": "Reorganicé el contenido en un wireframe.", "p3d": "Busqué referencias de tarjetas y plataformas educativas.", "p4d": "Prototipé la propuesta visual con Claude.", "p5d": "La implementé con código en Moodle.", "ty_sample": "Del cigoto a la organogénesis", "ic_l": "Iconografía", "ic_hint": "Feather Icons: trazo fino, redondeado y consistente.", "cp_l": "Componentes", "cp_hint": "Son componentes reales, en código. Filtrá por plataforma.", "f_all": "Todos", "f_campus": "Campus", "f_bot": "EmbrioBot", "x_cond": "Condiciones de regularidad", "x_cond_d": "Se pueden tener hasta <b>2 ausentes</b> en los trabajos prácticos y es necesario <b>aprobar el parcial integrador</b>.", "x_pdf": "Descargar PDF", "x_term": "Segundo cuatrimestre 2026", "x_unit": "Unidad Académica de Embriología", "x_tp_meta": "3 videos / 4 ejercicios", "x_tp_d": "Fusión de las gametas y comienzo de un nuevo organismo.", "x_mat": "Material de estudio", "x_mat_d": "Guía del TP, seminarios y videos", "k_new": "Nueva conversación", "k_msg": "Explicame la gastrulación como si recién empezara Embriología.", "k_bot": "¡Buena forma de empezar! La gastrulación ocurre durante la 3.ª semana…", "k_input": "Escribí tu mensaje…", "k_tutor": "Tutor IA de Embriología Humana", "km1": "Explicame", "km2": "Evaluame", "km3": "Examen oral", "km4": "Ayudame a razonar", "c3_l": "(03 — EmbrioBot)", "c3_t": "Un tutor con IA", "c3_lead": "Un chatbot para estudiar dialogando, razonando y practicando para el examen. Por ahora funciona aparte del campus.", "b_big": "La cátedra necesitaba una herramienta que acompañe a los alumnos fuera del aula: que <mark>explique, pregunte y evalúe</mark>, sin reemplazar al docente.", "b_c1t": "Mi rol", "b_c1": "Diseñé la experiencia completa: flujos, wireframes e interfaz, y después el prototipo interactivo con Claude.", "b_c2t": "El desafío", "b_c2": "Que una herramienta con mucha información se sienta simple: modos de estudio claros y un chat que no intimide.", "e_l": "(Evolución)", "e_t": "Del boceto a la interfaz", "e_lead": "La pantalla principal en tres momentos. Scrolleá para recorrerlos.", "e1": "Baja fidelidad", "e2": "Fidelidad media", "e3": "Alta fidelidad", "e1d": "Wireframe inicial: estructura y jerarquía.", "e2d": "Wireframe intermedio: contenido y modos de estudio.", "e3d": "Interfaz final, en el prototipo.", "end_l": "(Lo que me llevo)", "end_big": "Diseñar un sistema, y no solo pantallas, hizo que dos productos distintos <mark>se sientan de la misma cátedra</mark>.", "end_c1t": "Proceso", "end_c1": "Analizar, ordenar y recién después decorar. El wireframe evitó discutir colores antes de tiempo.", "end_c2t": "Diseño y código", "end_c2": "Llevar el diseño a Moodle con mis manos me enseñó qué se puede cambiar y qué no en una plataforma real."}, "en": {"cat": "School of Medicine, University of Buenos Aires · UX/UI · Design system", "sub": "Two products for the same department: a redesign of the virtual campus and an AI tutor, connected by one design system.", "v_client": "Embryology Department, School of Medicine, University of Buenos Aires", "v_role": "UX/UI, design system, prototyping and implementation", "v_tools": "Figma, Claude, HTML & CSS", "s1_l": "(The brief)", "s1_big": "The department wanted to improve how its students learn. I designed <mark>two products with a single system</mark>: the campus where they take the course and a tutor that supports them outside the classroom.", "s1_c1t": "Virtual campus", "s1_c1": "A redesign of the course in Moodle: from a long list of links to an interface organized by assignment.", "s1_c2t": "EmbrioBot", "s1_c2": "An AI tutor that explains, asks and assesses. For now it runs separately from the campus, with the same identity.", "ch_1": "Virtual campus", "ch_1d": "Analysis, wireframe, moodboard, prototype and implementation", "ch_2": "Design system", "ch_2d": "Colors, typefaces, icons and components", "ch_3": "EmbrioBot", "ch_3d": "AI tutor for Human Embryology", "c1_l": "(01 — Virtual campus)", "c1_t": "Redesigning the Moodle campus", "c1_lead": "This is how I worked, step by step.", "p1": "Analysis", "p2": "Restructure", "p3": "Moodboard", "p4": "AI prototype", "p5": "Implementation", "a_l": "(Step 1 · Analysis)", "a_t": "An outdated, hard-to-navigate interface", "a_lead": "I reviewed the course the way students saw it. Hover over the numbers.", "h1": "Endless index", "h1d": "The sidebar repeats dozens of links with the same weight and truncated text.", "h2": "Everything is a list", "h2d": "Videos, PDFs and exercises show up as identical links, not grouped by type.", "h3": "Key content is tiny", "h3d": "The assignment description is small italic text, lost at the top.", "h4": "A competing background", "h4d": "The icon pattern pulls focus from the content and tires the eye.", "w_l": "(Step 2 · Restructure)", "w_t": "Organize before decorating", "w_lead": "In the wireframe I defined the structure, with no color or style.", "w1": "Collapsible blocks", "w1d": "Rules, syllabus and assignments in sections that open and close.", "w2": "One assignment, one card", "w2d": "Each assignment becomes a card that leads to its own page.", "w3": "Clear entry points", "w3d": "Inside each assignment, study material and self-assessment get their own cards.", "mb_l": "(Step 3 · Moodboard)", "mb_t": "References that shaped the style", "mb_lead": "I gathered examples of learning interfaces and cards. I took one idea from each.", "mb1": "Number and color stripe: the base of the assignment cards", "mb2": "One color per subject", "mb3": "Simple geometric shapes", "mb4": "Deep blue with contrast", "mb5": "Soft backgrounds and lots of air", "pr_l": "(Step 4 · AI prototype)", "pr_big": "With the wireframe and moodboard I went to Claude to <mark>prototype fast and see how it would look</mark> as a whole before coding it.", "pr_c1t": "What I used it for", "pr_c1": "Testing color, hierarchy and card variations in minutes, with the department’s real content.", "pr_c2t": "What I decided", "pr_c2": "The structure, the visual system and which variation to follow. AI sped things up; the judgment was design.", "pr_hint": "The final proposal, in full. Keep scrolling to go through it.", "im_l": "(Step 5 · Implementation)", "im_t": "Live on the real campus", "im_lead": "I implemented it with code inside Moodle. This is how the course looks today.", "im1": "HTML & CSS inside Moodle", "im2": "No platform changes", "im3": "13 assignments with their own page", "c2_l": "(02 — Design system)", "c2_t": "One system, two products", "c2_lead": "The same visual decisions hold up the campus and the chatbot. That’s why both feel like the same department.", "pz1": "Clean and modern", "pz2": "Made for a university setting", "pz3": "Consistent across platforms", "col_l": "Palette", "col_hint": "Hover to see how each is used. Click to copy.", "cn1": "Deep blue", "cu1": "Titles, headers and primary buttons", "cn2": "Sky blue", "cu2": "Assignment stripes and accents", "cn3": "Light blue", "cu3": "Card backgrounds and states", "cn4": "Orange", "cu4": "Primary action and highlights", "cn5": "Peach", "cu5": "Icons and soft labels", "cn6": "Background", "cu6": "Base of both interfaces", "ty_l": "Typography", "ty_hint": "Hover over the weights. The sample text is editable.", "ty1": "Titles · both platforms", "ty2": "Body · both platforms", "p1d": "Found what wasn’t working in the original interface.", "p2d": "Reorganized the content in a wireframe.", "p3d": "Gathered references of cards and learning platforms.", "p4d": "Prototyped the visual proposal with Claude.", "p5d": "Implemented it with code in Moodle.", "ty_sample": "From zygote to organogenesis", "ic_l": "Iconography", "ic_hint": "Feather Icons: thin, rounded and consistent strokes.", "cp_l": "Components", "cp_hint": "These are real, coded components. Filter by platform.", "f_all": "All", "f_campus": "Campus", "f_bot": "EmbrioBot", "x_cond": "Condiciones de regularidad", "x_cond_d": "Se pueden tener hasta <b>2 ausentes</b> en los trabajos prácticos y es necesario <b>aprobar el parcial integrador</b>.", "x_pdf": "Descargar PDF", "x_term": "Segundo cuatrimestre 2026", "x_unit": "Unidad Académica de Embriología", "x_tp_meta": "3 videos / 4 ejercicios", "x_tp_d": "Fusión de las gametas y comienzo de un nuevo organismo.", "x_mat": "Material de estudio", "x_mat_d": "Guía del TP, seminarios y videos", "k_new": "Nueva conversación", "k_msg": "Explicame la gastrulación como si recién empezara Embriología.", "k_bot": "¡Buena forma de empezar! La gastrulación ocurre durante la 3.ª semana…", "k_input": "Escribí tu mensaje…", "k_tutor": "Tutor IA de Embriología Humana", "km1": "Explicame", "km2": "Evaluame", "km3": "Examen oral", "km4": "Ayudame a razonar", "c3_l": "(03 — EmbrioBot)", "c3_t": "An AI tutor", "c3_lead": "A chatbot to study by talking, reasoning and practicing for the exam. For now it runs separately from the campus.", "b_big": "The department needed a tool to support students outside the classroom: one that could <mark>explain, ask and assess</mark> without replacing the teacher.", "b_c1t": "My role", "b_c1": "I designed the whole experience: flows, wireframes and interface, and then the interactive prototype with Claude.", "b_c2t": "The challenge", "b_c2": "Making an information-heavy tool feel simple: clear study modes and a chat that doesn’t feel intimidating.", "e_l": "(Evolution)", "e_t": "From sketch to interface", "e_lead": "The home screen in three stages. Scroll to go through them.", "e1": "Low fidelity", "e2": "Mid fidelity", "e3": "High fidelity", "e1d": "Initial wireframe: structure and hierarchy.", "e2d": "Mid-fi wireframe: content and study modes.", "e3d": "Final interface, in the prototype.", "end_l": "(What I take away)", "end_big": "Designing a system, not just screens, made two different products <mark>feel like the same department</mark>.", "end_c1t": "Process", "end_c1": "Analyze, organize, and only then decorate. The wireframe kept us from debating colors too early.", "end_c2t": "Design and code", "end_c2": "Bringing the design into Moodle myself taught me what can and can’t change on a real platform."}}};(function(){
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* --- hero: capas que siguen apenas al mouse --- */
+const hx=$(".hx"), layers=$$(".hx-l"), tgt={x:0,y:0}, cur={x:0,y:0};
+if(hx&&!reduce){
+  addEventListener("pointermove",e=>{ tgt.x=e.clientX/innerWidth-.5; tgt.y=e.clientY/innerHeight-.5; });
+}
+
+/* --- análisis: puntos <-> lista --- */
+const hs=$$(".hs"), hl=$$(".ana-list li");
+const hon=i=>{ hs.forEach(h=>h.classList.toggle("on",h.dataset.i==i)); hl.forEach(l=>l.classList.toggle("on",l.dataset.i==i)); };
+[...hs,...hl].forEach(el=>{ el.addEventListener("mouseenter",()=>hon(el.dataset.i)); el.addEventListener("click",()=>hon(el.dataset.i)); });
+$(".ana")&&$(".ana").addEventListener("mouseleave",()=>hon(-1));
+
+/* --- tipografías: pesos --- */
+$$(".tcard").forEach(c=>{
+  const bs=$$(".tc-w button",c), aa=$(".tc-aa",c), sm=$(".tc-sample",c);
+  const set=b=>{ bs.forEach(x=>x.classList.toggle("on",x===b)); aa.style.fontWeight=b.dataset.w; sm.style.fontWeight=b.dataset.w; };
+  bs.forEach(b=>{ b.addEventListener("mouseenter",()=>set(b)); b.addEventListener("click",()=>set(b)); });
+});
+
+/* --- componentes: filtro, acordeón, modos, aparición --- */
+const cp=$(".cp");
+$$(".cp-filter button").forEach(b=>b.addEventListener("click",()=>{
+  $$(".cp-filter button").forEach(x=>x.classList.toggle("on",x===b));
+  cp.classList.remove("f-campus","f-bot"); if(b.dataset.f!=="all") cp.classList.add("f-"+b.dataset.f);
+}));
+const kms=$$(".km"); let k=0;
+setInterval(()=>{ kms.forEach((m,i)=>m.classList.toggle("on",i===k)); k=(k+1)%kms.length; },1700);
+kms.forEach((m,i)=>m.addEventListener("mouseenter",()=>{ kms.forEach(x=>x.classList.toggle("on",x===m)); k=i; }));
+if(cp){
+  const go=()=>{ const xs=$$(".x",cp), r0=cp.getBoundingClientRect(), cx=r0.left+r0.width/2, cy=r0.top+r0.height/2;
+    cp.classList.remove("pre");
+    if(typeof gsap==="undefined"||reduce) return;
+    xs.forEach(x=>{ const r=x.getBoundingClientRect(); x.dataset.dx=cx-(r.left+r.width/2); x.dataset.dy=cy-(r.top+r.height/2); });
+    gsap.fromTo(xs,{x:(i,el)=>+el.dataset.dx*.6,y:(i,el)=>+el.dataset.dy*.6,scale:.5,opacity:0,rotation:()=>(Math.random()-.5)*16},
+      {x:0,y:0,scale:1,opacity:1,rotation:0,duration:1.3,ease:"expo.out",stagger:{each:.05,from:"random"},clearProps:"transform,opacity"});
+  };
+  new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ go(); o.disconnect(); } },{threshold:.3}).observe(cp);
+}
+
+/* --- EmbrioBot: tarjetas apiladas --- */
+const w=$(".stk-wrap"), cards=$$(".stk-card"), labs=$$(".stk-labels li");
+labs.forEach((l,i)=>{ l.style.cursor="pointer"; l.addEventListener("click",()=>{ const top=w.getBoundingClientRect().top+scrollY+(w.offsetHeight-innerHeight)*i/(cards.length-1); window.lenis?window.lenis.scrollTo(top):scrollTo({top,behavior:"smooth"}); }); });
+
+window.PAGE.tick=function(){
+  if(hx&&!reduce){
+    const r=hx.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight){
+      cur.x+=(tgt.x-cur.x)*.06; cur.y+=(tgt.y-cur.y)*.06;
+      const sp=cl(-r.top/innerHeight,-1,1);
+      layers.forEach(l=>{ const d=+l.dataset.d; l.style.transform=`translate3d(${(-cur.x*d).toFixed(2)}px,${(-cur.y*d - sp*d*1.4).toFixed(2)}px,0)`; });
+    }
+  }
+  if(w){ const r=w.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight){
+    const p=cl(-r.top/(w.offsetHeight-innerHeight),0,1)*(cards.length-1);
+    cards.forEach((c,i)=>{ const enter=cl(p-(i-1),0,1), behind=cl(p-i,0,1);
+      const y=i===0?0:Math.round((1-enter)*c.offsetHeight*1.1);
+      c.style.transform=y?`translateY(${y}px)`:"none"; c.style.zIndex=i; c.style.setProperty("--dim",(behind*.35).toFixed(3)); });
+    const a=Math.round(p); labs.forEach((l,i)=>l.classList.toggle("on",i===a)); } }
+};
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/project.js"></script>
+</body>
+</html>
