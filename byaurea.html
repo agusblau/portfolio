@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByÁurea — Agustina Blau</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Portfolio de Agustina Blau, diseñadora UX/UI y multimedia en Buenos Aires.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ByÁurea — Agustina Blau">
+<meta property="og:description" content="Portfolio de Agustina Blau, diseñadora UX/UI y multimedia en Buenos Aires.">
+<meta property="og:url" content="https://agustinablau-portfolio.vercel.app/byaurea.html">
+<meta property="og:image" content="https://agustinablau-portfolio.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+:root{--nav-c:#4618AE;--pc:#FFBE0C;--pc-soft:#FFF3D1;--pc-strong:#4618AE}
+/* ===== ByÁurea ===== */
+.au-hero{aspect-ratio:2600/1062}
+.au-hero img{width:100%;height:100%;object-fit:cover}
+
+/* ecosistema */
+.eco{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.eco-lines{position:absolute;left:0;right:0;top:clamp(120px,13vw,200px);width:100%;height:40px;z-index:0;overflow:visible}
+.eco-lines path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;opacity:.35}
+.node{position:relative;z-index:1;background:#fff;border-radius:22px;padding:12px 12px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .7s var(--ease),box-shadow .6s}
+.node:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(26,26,26,.45)}
+.node-img{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--nc);display:grid;place-items:center;margin-bottom:10px}
+.node-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.node:hover .node-img img{transform:scale(1.05)}
+.n2 .node-img{align-items:start;padding-top:9%}
+.n2 .node-img img{width:44%;height:auto;object-fit:contain;border:5px solid #0D384D;border-radius:20px;box-shadow:0 24px 40px -18px rgba(0,0,0,.45)}
+.n2:hover .node-img img{transform:translateY(-4%)}
+.node-a{align-self:flex-start;margin:0 10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--nc) 16%,#fff);color:var(--nc)}
+.node h3{margin:0 10px;font-size:clamp(28px,2.8vw,42px);font-weight:600;letter-spacing:-.03em}
+.node p{margin:0 10px;color:#5a5651;font-size:15px}
+@media (max-width:800px){ .eco{grid-template-columns:1fr} .eco-lines{display:none} }
+
+/* sistema */
+.sys-b{margin-top:clamp(48px,6vw,90px)}
+.sys-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.sys-h p{color:var(--muted);font-size:15px}
+.emo{display:flex;gap:10px;height:clamp(220px,24vw,320px)}
+.em{flex:1 1 0;min-width:0;border-radius:20px;background:var(--c);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:18px;text-align:left;transition:flex-grow .8s var(--ease);color:#1A1A1A}
+.em b{font-family:var(--display);font-weight:600;font-size:clamp(18px,1.8vw,26px);letter-spacing:-.02em;white-space:nowrap}
+.em small{font-size:13px;opacity:.7}
+.em[style*="#2870C4"],.em[style*="#A969DF"],.em[style*="#F16D35"]{color:#fff}
+.em:hover{flex-grow:2.4}
+@media (max-width:700px){ .emo{flex-direction:column;height:auto} .em{min-height:70px;flex-direction:row;justify-content:space-between;align-items:center} .em:hover{flex-grow:1} }
+.lum{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.mosaic{display:grid;grid-template-columns:repeat(8,1fr);border-radius:20px;overflow:hidden}
+.mosaic i{aspect-ratio:1;background:var(--c);transition:background-color .9s var(--ease)}
+.lum-hex{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lum-hex button{background:var(--c);border-radius:14px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:flex-end;padding:12px;transition:transform .5s var(--ease)}
+.lum-hex button[style*="#FFBE0C"],.lum-hex button[style*="#18D7E9"],.lum-hex button[style*="#9EFC5E"]{color:#1A1A1A}
+.lum-hex button:hover{transform:scale(.97)}
+@media (max-width:800px){ .lum{grid-template-columns:1fr} .lum-hex{grid-template-columns:repeat(3,1fr)} .lum-hex button{min-height:70px} }
+.timo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.timo figure{display:grid;gap:10px}
+.t-img{aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fff}
+.t-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.t-img:hover img{transform:scale(1.06)}
+.t0 img{object-position:30% 55%;transform-origin:30% 55%}
+.t1{background:#F3F6F8}.t1 img{object-fit:cover;object-position:50% 34%}
+.t2 img{object-position:50% 50%}
+.timo figcaption{font-size:15px;font-weight:500}
+@media (max-width:700px){ .timo{grid-template-columns:1fr 1fr} .timo figure:last-child{grid-column:1/-1} }
+
+/* galería horizontal fija */
+.hz{height:300vh;position:relative}
+.hz-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.2vh,28px);padding-top:60px}
+.hz-head{padding:0 var(--pad)}
+.hz-head .sec-head{margin-bottom:0}
+.hz-head .eyebrow{margin-bottom:10px}
+.hz-track{display:flex;gap:clamp(12px,1.5vw,24px);padding:0 var(--pad);will-change:transform}
+.hz-f{flex:0 0 auto;height:min(60vh,48vw);aspect-ratio:3/2;position:relative;border-radius:24px;overflow:hidden}
+.hz-f img{width:100%;height:100%;object-fit:cover}
+.hz-f figcaption{position:absolute;left:18px;bottom:18px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:8px 16px 8px 10px}
+.hz-f figcaption span{font-size:12px;width:26px;height:26px;border-radius:50%;background:var(--pc);display:grid;place-items:center;font-weight:600}
+.hz-f figcaption b{font-weight:600}
+.hz-bar{margin:0 var(--pad);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.hz-bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+@media (max-width:800px){ .hz{height:auto} .hz-sticky{position:static;height:auto;overflow:visible;padding-top:0} .hz-head{padding:clamp(70px,9vw,140px) var(--pad) 10px} .hz-track{flex-direction:column;transform:none!important} .hz-f{height:auto;width:100%} .hz-bar{display:none} }
+
+/* bento calle */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.bento figure{border-radius:20px;overflow:hidden;background:#ddd}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.bento figure:hover img{transform:scale(1.04)}
+.b-cartel{grid-column:1/5;aspect-ratio:3/2}
+.b-parada{grid-column:5/7}
+.b-muro{grid-column:1/4;aspect-ratio:4/3}
+.b-afiches{grid-column:4/7;aspect-ratio:4/3}
+.b-verde{grid-column:1/4;aspect-ratio:4/3}
+.b-naranja{grid-column:4/7;aspect-ratio:4/3}
+.b-parada img{object-position:38% 50%}
+@media (max-width:800px){ .bento{grid-template-columns:1fr 1fr} .bento figure{grid-column:auto!important;aspect-ratio:1!important} .b-cartel,.b-muro{grid-column:1/-1!important;aspect-ratio:3/2!important} }
+
+/* redes */
+.phones{background:#FFEFC4;border-radius:28px;padding:clamp(30px,5vw,80px) clamp(16px,4vw,60px);display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,48px);overflow:hidden;position:relative}
+.phones::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:#FFD978;opacity:.5;left:-15%;bottom:-40%}
+.phones::after{content:"";position:absolute;width:28%;aspect-ratio:1;border-radius:50%;background:#FFD978;opacity:.5;right:-6%;top:-14%}
+.ph{width:min(24%,300px);position:relative;z-index:1;filter:drop-shadow(0 30px 40px rgba(120,80,0,.28))}
+.ph img{width:100%;height:auto;display:block}
+.ph.p2{margin-top:-6%}
+@media (max-width:700px){ .ph{width:31%} }
+
+/* web */
+.wtabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.wtabs button{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background .35s,color .35s}
+.wtabs button.on{background:var(--ink);color:#fff}
+.wstage{position:relative;aspect-ratio:1214/752;background:linear-gradient(160deg,#4618AE,#2A0E70);border-radius:28px;overflow:hidden}
+.wstage img{position:absolute;left:6%;top:7%;width:88%;height:auto;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .7s,transform .9s var(--ease)}
+.wstage img.on{opacity:1;transform:none}
+
+/* señalética */
+.senal{display:grid;grid-template-columns:1.557fr 1.042fr 1fr;gap:12px;align-items:stretch}
+.senal figure{border-radius:20px;overflow:hidden;background:#E9E5E0}
+.senal img{width:100%;height:100%;object-fit:cover}
+
+@media (max-width:800px){ .senal{grid-template-columns:1fr} }
+
+/* sentio: pantallas para arrastrar */
+.drag{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;padding:10px 0 30px}
+.drag::-webkit-scrollbar{display:none}
+.drag.down{cursor:grabbing}
+.drag-track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--pad);width:max-content}
+.scr{width:clamp(200px,19vw,270px);display:grid;gap:12px;user-select:none}
+.scr-ph{border-radius:clamp(26px,2.6vw,38px);overflow:hidden;border:8px solid #0D384D;background:#0D384D;box-shadow:0 30px 50px -30px rgba(13,56,77,.6);transition:transform .7s var(--ease)}
+.scr-ph img{width:100%;height:auto;display:block;border-radius:clamp(18px,1.8vw,28px);pointer-events:none}
+.scr:hover .scr-ph{transform:translateY(-8px)}
+.scr figcaption{display:flex;gap:10px;align-items:baseline}
+.scr figcaption span{font-size:12px;color:var(--muted)}
+.scr figcaption b{font-weight:600;font-size:15px}
+.beh-in{display:inline-flex;gap:12px;align-items:center;border:1.5px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:500;transition:background .4s,color .4s}
+.beh-in i{font-style:normal;transition:transform .4s var(--ease)}
+.beh-in:hover{background:var(--ink);color:#fff}
+.beh-in:hover i{transform:translate(3px,-3px)}
+
+/* libro */
+.timo-ph{display:grid;grid-template-columns:1.333fr 1.604fr;gap:12px;margin-bottom:12px}
+.timo-ph figure{border-radius:24px;overflow:hidden}
+.timo-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.timo-ph figure:hover img{transform:scale(1.04)}
+@media (max-width:700px){ .timo-ph{grid-template-columns:1fr} }
+.book{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#E9E9E9}
+.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.book img.on{opacity:1}
+.book-dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;background:rgba(255,255,255,.8);padding:8px 10px;border-radius:999px}
+.book-dots button{width:8px;height:8px;border-radius:999px;background:rgba(26,26,26,.25);transition:width .4s var(--ease),background .3s}
+.book-dots button.on{width:24px;background:var(--ink)}
+
+</style>
+</head>
+<body>
+<div class="fade"></div>
+<div class="cursor"><span></span></div>
+<header class="nav">
+  <a href="index.html" class="logo pillbox">Agustina Blau<i>✶</i></a>
+  <div class="lang pillbox" role="group" aria-label="Idioma / Language"><i></i><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+  <a href="index.html#proyectos" class="crumb"><i>←</i><span data-i18n="all_work"></span></a>
+  <p class="cat mono"><span class="dot"></span><span data-i18n="cat"></span></p>
+  <h1 class="display"><span class="ln" style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block">ByÁurea</span></span></h1>
+  <p class="sub" data-i18n="sub"></p>
+  <div class="meta">
+    <div><span class="mono" data-i18n="f_client"></span><span data-i18n="v_client"></span></div>
+    <div><span class="mono" data-i18n="f_role"></span><span data-i18n="v_role"></span></div>
+    <div><span class="mono" data-i18n="f_year"></span>2024</div>
+    <div><span class="mono" data-i18n="f_tools"></span><span data-i18n="v_tools"></span></div>
+  </div>
+  <div class="hero-media au-hero"><img src="img/aurea/entrada.webp" alt="Ambientación de Lúmina en la entrada del Centro de Convenciones"></div>
+</section><section data-nav="nv_intro" class="sec split">
+  <p class="mono muted rv" data-i18n="s1_l"></p>
+  <div>
+    <p class="big rv" data-i18n="s1_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="s1_c1t"></span></h4><p data-i18n="s1_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="s1_c2t"></span></h4><p data-i18n="s1_c2"></p></div>
+    </div>
+  </div>
+</section><section data-nav="nv_eco" class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="eco_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="eco_t"></h2><p class="lead muted rv" data-i18n="eco_lead"></p></div>
+  <div class="eco">
+    <svg class="eco-lines" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M170 20 H 500" /><path d="M500 20 H 830" /></svg>
+    <article class="node n1 rv" style="--nc:#2870C4;transition-delay:0.0s">
+      <div class="node-img"><img src="img/aurea/timo-mesa.webp" alt="" loading="lazy" class=""></div>
+      <span class="node-a" data-i18n="n1a"></span>
+      <h3 class="display" data-i18n="n1"></h3>
+      <p data-i18n="n1d"></p></article><article class="node n2 rv" style="--nc:#F16D35;transition-delay:0.12s">
+      <div class="node-img"><img src="img/aurea/s-home.webp" alt="" loading="lazy" class=""></div>
+      <span class="node-a" data-i18n="n2a"></span>
+      <h3 class="display" data-i18n="n2"></h3>
+      <p data-i18n="n2d"></p></article><article class="node n3 rv" style="--nc:#4618AE;transition-delay:0.24s">
+      <div class="node-img"><img src="img/aurea/parada.webp" alt="" loading="lazy" class=""></div>
+      <span class="node-a" data-i18n="n3a"></span>
+      <h3 class="display" data-i18n="n3"></h3>
+      <p data-i18n="n3d"></p></article>
+  </div>
+</section><section data-nav="nv_sys" class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="sys_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="sys_t"></h2><p class="lead muted rv" data-i18n="sys_lead"></p></div>
+  <div class="sys-b"><div class="sys-h"><h3 class="h3 display rv" data-i18n="lp_t"></h3><p class="rv" data-i18n="lp_h"></p></div><div class="lum rv"><div class="mosaic" aria-hidden="true"><i style="--c:#4618AE"></i><i style="--c:#9EFC5E"></i><i style="--c:#18D7E9"></i><i style="--c:#FB5509"></i><i style="--c:#FFBE0C"></i><i style="--c:#FE016E"></i><i style="--c:#FE016E"></i><i style="--c:#4618AE"></i><i style="--c:#9EFC5E"></i><i style="--c:#18D7E9"></i><i style="--c:#FB5509"></i><i style="--c:#FFBE0C"></i><i style="--c:#FFBE0C"></i><i style="--c:#FE016E"></i><i style="--c:#4618AE"></i><i style="--c:#9EFC5E"></i><i style="--c:#18D7E9"></i><i style="--c:#FB5509"></i><i style="--c:#FB5509"></i><i style="--c:#FFBE0C"></i><i style="--c:#FE016E"></i><i style="--c:#4618AE"></i><i style="--c:#9EFC5E"></i><i style="--c:#18D7E9"></i></div><div class="lum-hex"><button style="--c:#4618AE" data-hex="#4618AE" data-cursor="copy">#4618AE</button><button style="--c:#FE016E" data-hex="#FE016E" data-cursor="copy">#FE016E</button><button style="--c:#FFBE0C" data-hex="#FFBE0C" data-cursor="copy">#FFBE0C</button><button style="--c:#FB5509" data-hex="#FB5509" data-cursor="copy">#FB5509</button><button style="--c:#18D7E9" data-hex="#18D7E9" data-cursor="copy">#18D7E9</button><button style="--c:#9EFC5E" data-hex="#9EFC5E" data-cursor="copy">#9EFC5E</button></div></div></div>
+  <div class="sys-b"><div class="sys-h"><h3 class="h3 display rv" data-i18n="timo_t"></h3><p class="rv" data-i18n="timo_h"></p></div><div class="timo"><figure class="rv" style="transition-delay:0.0s"><div class="t-img t0"><img src="img/aurea/libro-1.webp" alt="" loading="lazy" class=""></div><figcaption data-i18n="tw1"></figcaption></figure><figure class="rv" style="transition-delay:0.1s"><div class="t-img t1"><img src="img/aurea/s-bienvenida.webp" alt="" loading="lazy" class=""></div><figcaption data-i18n="tw2"></figcaption></figure><figure class="rv" style="transition-delay:0.2s"><div class="t-img t2"><img src="img/aurea/bandera-naranja.webp" alt="" loading="lazy" class=""></div><figcaption data-i18n="tw3"></figcaption></figure></div></div>
+</section><section data-nav="nv_lu" class="sec split">
+  <p class="mono muted rv" data-i18n="lu_l"></p>
+  <div>
+    <p class="big rv" data-i18n="lu_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="lu_c1t"></span></h4><p data-i18n="lu_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="lu_c2t"></span></h4><p data-i18n="lu_c2"></p></div>
+    </div>
+  </div>
+</section><div class="hz"><div class="hz-sticky"><div class="hz-head"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="sede_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="sede_t"></h2></div></div><div class="hz-track"><figure class="hz-f"><img src="img/aurea/entrada.webp" alt="" loading="lazy" class=""><figcaption><span>01</span><b data-i18n="g1"></b></figcaption></figure><figure class="hz-f"><img src="img/aurea/hall.webp" alt="" loading="lazy" class=""><figcaption><span>02</span><b data-i18n="g2"></b></figcaption></figure><figure class="hz-f"><img src="img/aurea/foyer.webp" alt="" loading="lazy" class=""><figcaption><span>03</span><b data-i18n="g3"></b></figcaption></figure></div>
+  <div class="hz-bar"><i></i></div></div></div><section class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="calle_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="calle_t"></h2></div>
+  <div class="bento">
+    <figure class="b-cartel rv"><img src="img/aurea/cartel.webp" alt="" loading="lazy" class=""></figure>
+    <figure class="b-parada rv"><img src="img/aurea/parada.webp" alt="" loading="lazy" class=""></figure>
+    <figure class="b-muro rv"><img src="img/aurea/muro.webp" alt="" loading="lazy" class=""></figure>
+    <figure class="b-afiches rv"><img src="img/aurea/afiches.webp" alt="" loading="lazy" class=""></figure>
+    <figure class="b-verde rv"><img src="img/aurea/bandera-verde.webp" alt="" loading="lazy" class=""></figure>
+    <figure class="b-naranja rv"><img src="img/aurea/bandera-naranja.webp" alt="" loading="lazy" class=""></figure>
+  </div>
+</section><section class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="redes_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="redes_t"></h2></div>
+  <div class="phones rv"><div class="ph p1" data-par="-.06"><img src="img/aurea/story-1.webp" alt="" loading="lazy" class=""></div><div class="ph p2" data-par=".05"><img src="img/aurea/story-2.webp" alt="" loading="lazy" class=""></div><div class="ph p3" data-par="-.03"><img src="img/aurea/post.webp" alt="" loading="lazy" class=""></div></div>
+</section><section class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="sen_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="sen_t"></h2><p class="lead muted rv" data-i18n="sen_lead"></p></div>
+  <div class="senal"><figure class="rv"><img src="img/aurea/mapa-diptico.webp" alt="" loading="lazy" class=""></figure><figure class="rv"><img src="img/aurea/cronograma.webp" alt="" loading="lazy" class=""></figure><figure class="rv ro"><img src="img/aurea/rollups.webp" alt="" loading="lazy" class=""></figure></div>
+</section><section data-nav="nv_se" class="sec se">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="se_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="se_t"></h2><p class="lead muted rv" data-i18n="se_lead"></p></div>
+</section>
+<div class="drag" data-cursor="drag"><div class="drag-track"><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-bienvenida.webp" alt="" loading="lazy" class=""></div><figcaption><span>01</span><b data-i18n="sc1"></b></figcaption></figure><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-home.webp" alt="" loading="lazy" class=""></div><figcaption><span>02</span><b data-i18n="sc2"></b></figcaption></figure><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-emocion.webp" alt="" loading="lazy" class=""></div><figcaption><span>03</span><b data-i18n="sc3"></b></figcaption></figure><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-voz.webp" alt="" loading="lazy" class=""></div><figcaption><span>04</span><b data-i18n="sc4"></b></figcaption></figure><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-rueda.webp" alt="" loading="lazy" class=""></div><figcaption><span>05</span><b data-i18n="sc5"></b></figcaption></figure><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-herramientas.webp" alt="" loading="lazy" class=""></div><figcaption><span>06</span><b data-i18n="sc6"></b></figcaption></figure><figure class="scr"><div class="scr-ph"><img src="img/aurea/s-consejos.webp" alt="" loading="lazy" class=""></div><figcaption><span>07</span><b data-i18n="sc7"></b></figcaption></figure></div></div>
+<section class="sec" style="padding-top:28px"><a class="beh-in rv" href="https://www.behance.net/gallery/221304125/Trabajo-Final-Diseno-Multimedia-UADE-2024" target="_blank" rel="noopener"><span data-i18n="se_beh"></span><i>↗</i></a></section><section data-nav="nv_timo" class="sec">
+  <div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="li_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="li_t"></h2><p class="lead muted rv" data-i18n="li_lead"></p></div>
+  <div class="timo-ph"><figure class="rv"><img src="img/aurea/timo-estante.webp" alt="" loading="lazy" class=""></figure><figure class="rv"><img src="img/aurea/timo-mesa.webp" alt="" loading="lazy" class=""></figure></div>
+  <div class="book rv"><img src="img/aurea/libro-1.webp" alt="" loading="lazy" class="on"><img src="img/aurea/libro-2.webp" alt="" loading="lazy" class=""><img src="img/aurea/libro-3.webp" alt="" loading="lazy" class=""><img src="img/aurea/libro-4.webp" alt="" loading="lazy" class=""><img src="img/aurea/libro-5.webp" alt="" loading="lazy" class=""><div class="book-dots"><button data-i="0" class="on" aria-label="1"></button><button data-i="1" class="" aria-label="2"></button><button data-i="2" class="" aria-label="3"></button><button data-i="3" class="" aria-label="4"></button><button data-i="4" class="" aria-label="5"></button></div></div></section><section data-nav="nv_end" class="sec split">
+  <p class="mono muted rv" data-i18n="end_l"></p>
+  <div>
+    <p class="big rv" data-i18n="end_big"></p>
+    <div class="cols2">
+      <div class="rv"><h4><i>1</i><span data-i18n="end_c1t"></span></h4><p data-i18n="end_c1"></p></div>
+      <div class="rv"><h4><i>2</i><span data-i18n="end_c2t"></span></h4><p data-i18n="end_c2"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="behance rv"><a href="https://www.behance.net/gallery/221304125/Trabajo-Final-Diseno-Multimedia-UADE-2024" target="_blank" rel="noopener"><span data-i18n="behance"></span><i>↗</i></a></div>
+<a class="next" href="crumb.html" data-cursor="view">
+  <span class="mono" data-i18n="next"></span>
+  <h2 class="display">CRUMB <i>→</i></h2>
+  <div class="row"><span data-i18n="rights"></span><span>Buenos Aires, AR</span></div>
+</a>
+<script>window.PAGE={T:{"es": {"cat": "Proyecto final · Diseño Multimedia, UADE · Branding, UX/UI y campaña", "sub": "Un ecosistema para que los chicos aprendan a reconocer lo que sienten: un peluche, una app y un evento, unidos por un mismo sistema visual.", "v_client": "Proyecto final integrador (grupal)", "v_role": "Diseño UX/UI, sistema visual y piezas de campaña", "v_tools": "Figma, Illustrator, Photoshop", "s1_l": "(La problemática)", "s1_big": "¿Cómo ayudar a los chicos a <mark>ponerle nombre a lo que sienten</mark>, y a los adultos a acompañarlos?", "s1_c1t": "El punto de partida", "s1_c1": "El aprendizaje emocional en la infancia: reconocer, nombrar y gestionar las emociones desde chicos.", "s1_c2t": "Nuestra respuesta", "s1_c2": "No una pieza suelta, sino tres touchpoints conectados que acompañan al niño, a su familia y a su escuela.", "eco_l": "(El ecosistema)", "eco_t": "Tres touchpoints, una misma historia", "eco_lead": "Cada uno le habla a alguien distinto y todos se conectan entre sí.", "n1": "Timo", "n1a": "Para el niño", "n1d": "Un peluche de apego con sensores, y un libro para ponerle nombre a cada emoción.", "n2": "Sentio", "n2a": "Para los adultos", "n2d": "La app que se conecta con Timo y registra cómo se siente el chico, para padres y docentes.", "n3": "Lúmina", "n3a": "Para la comunidad", "n3d": "Un evento que reúne a chicos, familias y docentes en actividades sobre las emociones.", "sys_l": "(Sistema visual)", "sys_t": "Un mismo lenguaje en los tres", "sys_lead": "Colores con significado y un personaje que aparece en todas partes.", "emo_t": "Cada emoción tiene su color", "emo_h": "Pasá el mouse por cada una.", "e1": "Felicidad", "e2": "Tristeza", "e3": "Enojo", "e4": "Miedo", "e5": "Disgusto", "lp_t": "Lúmina, en versión intensa", "lp_h": "Colores saturados para destacar en la calle y atraer a los chicos.", "timo_t": "Timo, el hilo conductor", "timo_h": "El mismo personaje en el libro, en la app y en la campaña.", "tw1": "En el libro", "tw2": "En la app", "tw3": "En la campaña", "lu_l": "(Lúmina · El evento)", "lu_big": "Dos días en el Centro de Convenciones de Buenos Aires para que chicos, familias y docentes <mark>aprendan sobre emociones jugando</mark>.", "lu_c1t": "La identidad", "lu_c1": "Un mosaico de colores e íconos que se arma distinto en cada pieza, con Timo como anfitrión.", "lu_c2t": "Las piezas", "lu_c2": "Ambientación de la sede, vía pública, redes, la web del evento y la señalética.", "sede_l": "(En la sede)", "sede_t": "El evento, ambientado", "g1": "Entrada", "g2": "Hall", "g3": "Foyer", "calle_l": "(En la calle)", "calle_t": "Una campaña que se ve de lejos", "redes_l": "(En redes)", "redes_t": "Historias y publicaciones", "web_l": "(La web del evento)", "web_t": "Toda la información en un lugar", "w1": "Inicio", "w2": "Salas", "w3": "Preguntas frecuentes", "sen_l": "(Para orientarse)", "sen_t": "Mapa, cronograma y señalética", "sen_lead": "Piezas impresas para recorrer el evento: cada sala se reconoce por su color y su ícono.", "se_l": "(Sentio · La app)", "se_t": "Registrar lo que sienten, de forma simple", "se_lead": "La app traduce lo que capta Timo en información clara para los adultos.", "sc1": "Bienvenida", "sc2": "Inicio", "sc3": "Elegir la emoción", "sc4": "Registro por voz", "sc5": "Rueda de emociones", "sc6": "Herramientas", "sc7": "Consejos", "se_beh": "Ver el diseño completo de la app en Behance", "li_l": "(Timo · El peluche y el libro)", "li_t": "Timo, fuera de la pantalla", "li_lead": "El peluche acompaña al chico y el libro “Las emociones de Timo” le pone nombre a cada emoción con una historia.", "end_l": "(Lo que me llevo)", "end_big": "Pensar en sistema hizo que un peluche, una app y un evento <mark>se sientan parte de la misma marca</mark>.", "end_c1t": "Ecosistema", "end_c1": "Cada touchpoint tiene su público y su tono, pero comparten personaje, colores y propósito.", "end_c2t": "Diseño visual", "end_c2": "Llevar la identidad a la escala de una sede y de la vía pública fue el mayor desafío visual.", "nv_intro": "Intro", "nv_eco": "Ecosistema", "nv_sys": "Sistema", "nv_lu": "Lúmina", "nv_se": "Sentio", "nv_timo": "Timo", "nv_end": "Cierre"}, "en": {"cat": "Final project · Multimedia Design, UADE · Branding, UX/UI & campaign", "sub": "An ecosystem that helps kids recognize what they feel: a plush toy, an app and an event, connected by a single visual system.", "v_client": "Final capstone project (team)", "v_role": "UX/UI design, visual system and campaign pieces", "v_tools": "Figma, Illustrator, Photoshop", "s1_l": "(The problem)", "s1_big": "How can we help kids <mark>put a name to what they feel</mark>, and help adults support them?", "s1_c1t": "Starting point", "s1_c1": "Emotional learning in childhood: recognizing, naming and managing emotions from an early age.", "s1_c2t": "Our answer", "s1_c2": "Not a single piece, but three connected touchpoints that support the child, their family and their school.", "eco_l": "(The ecosystem)", "eco_t": "Three touchpoints, one story", "eco_lead": "Each one speaks to someone different, and they all connect.", "n1": "Timo", "n1a": "For the child", "n1d": "A comfort plush with sensors, plus a book to put a name to each emotion.", "n2": "Sentio", "n2a": "For adults", "n2d": "The app that connects to Timo and tracks how the child feels, for parents and teachers.", "n3": "Lúmina", "n3a": "For the community", "n3d": "An event that brings kids, families and teachers together around emotions.", "sys_l": "(Visual system)", "sys_t": "One language across all three", "sys_lead": "Colors with meaning and a character that shows up everywhere.", "emo_t": "Every emotion has its color", "emo_h": "Hover over each one.", "e1": "Happiness", "e2": "Sadness", "e3": "Anger", "e4": "Fear", "e5": "Disgust", "lp_t": "Lúmina, turned up", "lp_h": "Saturated colors to stand out on the street and catch kids’ attention.", "timo_t": "Timo, the common thread", "timo_h": "The same character in the book, the app and the campaign.", "tw1": "In the book", "tw2": "In the app", "tw3": "In the campaign", "lu_l": "(Lúmina · The event)", "lu_big": "Two days at the Buenos Aires Convention Center where kids, families and teachers <mark>learn about emotions through play</mark>.", "lu_c1t": "The identity", "lu_c1": "A mosaic of colors and icons that comes together differently in each piece, with Timo as host.", "lu_c2t": "The pieces", "lu_c2": "Venue design, outdoor ads, social media, the event website and wayfinding.", "sede_l": "(At the venue)", "sede_t": "The event, brought to life", "g1": "Entrance", "g2": "Hall", "g3": "Foyer", "calle_l": "(On the street)", "calle_t": "A campaign you can see from afar", "redes_l": "(On social)", "redes_t": "Stories and posts", "web_l": "(The event website)", "web_t": "All the info in one place", "w1": "Home", "w2": "Rooms", "w3": "FAQ", "sen_l": "(Wayfinding)", "sen_t": "Map, schedule and signage", "sen_lead": "Printed pieces to find your way: each room is recognized by its color and icon.", "se_l": "(Sentio · The app)", "se_t": "Tracking feelings, simply", "se_lead": "The app turns what Timo picks up into clear information for adults.", "sc1": "Welcome", "sc2": "Home", "sc3": "Choosing the emotion", "sc4": "Voice log", "sc5": "Emotion wheel", "sc6": "Tools", "sc7": "Tips", "se_beh": "See the full app design on Behance", "li_l": "(Timo · The plush and the book)", "li_t": "Timo, off the screen", "li_lead": "The plush stays with the child, and the book “Las emociones de Timo” names each emotion through a story.", "end_l": "(What I take away)", "end_big": "Thinking in systems made a plush, an app and an event <mark>feel like the same brand</mark>.", "end_c1t": "Ecosystem", "end_c1": "Each touchpoint has its own audience and tone, but they share a character, colors and purpose.", "end_c2t": "Visual design", "end_c2": "Scaling the identity to a whole venue and to outdoor ads was the biggest visual challenge.", "nv_intro": "Intro", "nv_eco": "Ecosystem", "nv_sys": "System", "nv_lu": "Lúmina", "nv_se": "Sentio", "nv_timo": "Timo", "nv_end": "Wrap-up"}}};(function(){
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* mosaico de Lúmina: los colores se reacomodan */
+const LUM=["#4618AE","#FE016E","#FFBE0C","#FB5509","#18D7E9","#9EFC5E"], tiles=$$(".mosaic i");
+if(tiles.length&&!reduce) setInterval(()=>{ for(let k=0;k<3;k++){ const t=tiles[Math.random()*tiles.length|0]; t.style.setProperty("--c",LUM[Math.random()*LUM.length|0]); } },700);
+
+/* web: pestañas */
+const tabs=$$(".wtabs button"), shots=$$(".wstage img"); let wi=0, wt;
+const wset=i=>{ wi=i; tabs.forEach((b,k)=>b.classList.toggle("on",k===i)); shots.forEach((s,k)=>s.classList.toggle("on",k===i)); };
+tabs.forEach(b=>b.addEventListener("click",()=>{ wset(+b.dataset.i); clearInterval(wt); }));
+wt=setInterval(()=>wset((wi+1)%shots.length),3500);
+
+/* libro */
+const pages=$$(".book img"), dots=$$(".book-dots button"); let bi=0, bt;
+const bset=i=>{ bi=i; pages.forEach((p,k)=>p.classList.toggle("on",k===i)); dots.forEach((d,k)=>d.classList.toggle("on",k===i)); };
+dots.forEach(d=>d.addEventListener("click",()=>{ bset(+d.dataset.i); clearInterval(bt); }));
+bt=setInterval(()=>bset((bi+1)%pages.length),3200);
+
+/* pantallas: arrastrar */
+const dr=$(".drag");
+if(dr){ let down=false,x0=0,s0=0;
+  dr.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; down=true; x0=e.clientX; s0=dr.scrollLeft; dr.classList.add("down"); });
+  addEventListener("pointermove",e=>{ if(down) dr.scrollLeft=s0-(e.clientX-x0); });
+  addEventListener("pointerup",()=>{ down=false; dr.classList.remove("down"); });
+  dr.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) e.stopPropagation(); },{passive:true});
+}
+
+/* ecosistema: líneas que se dibujan */
+const lines=$$(".eco-lines path");
+lines.forEach(p=>{ const L=p.getTotalLength(); p.style.strokeDasharray="4 6"; p.style.clipPath="inset(0 100% 0 0)"; p.style.transition="clip-path 1.6s cubic-bezier(.2,.7,.2,1)"; });
+const eco=$(".eco");
+if(eco) new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ lines.forEach((p,i)=>setTimeout(()=>p.style.clipPath="inset(0 0 0 0)",300+i*500)); o.disconnect(); } },{threshold:.4}).observe(eco);
+
+/* galería horizontal + parallax del hero */
+const hz=$(".hz"), tr=$(".hz-track"), bar=$(".hz-bar i"), hero=$(".au-hero img");
+window.PAGE.tick=function(){
+  if(hz&&innerWidth>800){ const r=hz.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight){ const p=cl(-r.top/(hz.offsetHeight-innerHeight),0,1), max=tr.scrollWidth-innerWidth;
+      tr.style.transform=`translate3d(${(-p*max).toFixed(1)}px,0,0)`; bar.style.transform=`scaleX(${p.toFixed(3)})`; } }
+  if(hero&&!reduce){ const r=hero.parentElement.getBoundingClientRect(); if(r.bottom>0){ const p=cl(-r.top/innerHeight,-1,1); hero.style.transform=`scale(1.08) translate3d(0,${(p*6).toFixed(2)}%,0)`; } }
+};
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/project.js"></script>
+</body>
+</html>

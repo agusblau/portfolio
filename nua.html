@@ -47,34 +47,44 @@
 .drop .ui{position:absolute;left:0;top:0;will-change:transform;cursor:grab;white-space:nowrap;font-family:'Figtree',sans-serif;color:#35443F;visibility:hidden}
 .drop.ready .ui{visibility:visible}
 .drop .ui:active{cursor:grabbing}
-.u-btn{padding:18px 34px;border-radius:999px;font-size:clamp(16px,1.5vw,22px);font-weight:500}
-.u-btn.dark{background:#35443F;color:#F6F1E5!important}
-.u-btn.lav{background:#C3C9DC}
-.u-btn.line{background:#F6F1E5;box-shadow:inset 0 0 0 1.5px #35443F}
-.u-pill{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 20px 12px 12px;font-size:16px;font-weight:500}
-.u-pill i{width:26px;height:26px;border-radius:50%;background:#AEB65C}
-.u-card{width:clamp(170px,15vw,220px);background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(53,68,63,.6)}
+.drop .ui-img{width:calc(var(--w) * var(--s,1));height:calc(var(--h) * var(--s,1));display:block;filter:drop-shadow(0 14px 16px rgba(53,68,63,.16));-webkit-user-drag:none}
+@media (max-width:800px){ .drop{--s:.78} }
+.u-card{width:200px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(53,68,63,.6)}
 .u-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;pointer-events:none}
 .u-card div{display:flex;flex-direction:column;padding:10px 4px 4px;white-space:normal}
-.u-card b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.05}
-.u-card span{font-size:14px;margin-top:4px;opacity:.7}
-.u-ring{width:clamp(110px,10vw,140px);height:clamp(110px,10vw,140px);border-radius:50%;background:#C3C9DC;display:grid;place-items:center}
+.u-card b{font-weight:500;font-size:16px;line-height:1.2}
+.u-shop{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500;padding:6px 4px;border-bottom:1px solid #35443F}
+.u-shop i{width:9px;height:9px;border-radius:50%;border:1.5px solid #35443F}
+.u-buy{background:#F6F1E5;border:1px solid #35443F;padding:14px 48px;font-size:17px}
+.u-all{font-size:14px;letter-spacing:.06em;color:#7E8C85!important;border-bottom:1px solid #7E8C85;padding:4px 2px}
+.u-lav{background:#C3C9DC;padding:14px 30px;font-size:16px}
+.u-lav.w{padding:16px 110px;font-size:17px}
+.u-card em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:18px;margin-top:2px}
+.u-mini{display:block;text-align:center;border:1px solid #35443F;padding:8px;margin-top:10px;font-size:14px}
+.drop .u-testi,.drop .u-quote,.drop .u-card div{white-space:normal}
+.u-testi{width:300px;background:#E9E7E1;border-radius:16px;padding:22px 24px;font-size:16px;line-height:1.4}
+.u-testi > div{display:flex;gap:12px;align-items:center;margin-top:18px}
+.u-testi img,.u-person img{width:44px;height:44px;border-radius:50%;pointer-events:none}
+.u-testi span,.u-person span{display:flex;flex-direction:column}
+.u-testi b,.u-person b{font-weight:400;font-size:16px}
+.u-testi small,.u-person small{font-size:13px;opacity:.65}
+.u-person{display:flex;gap:12px;align-items:center;background:#E9E7E1;border-radius:999px;padding:8px 22px 8px 8px}
+.u-feat{display:flex;flex-direction:column;align-items:center;gap:10px;background:#F6F1E5;border-radius:16px;padding:20px 24px}
+.u-feat svg{width:34px;height:34px;color:#5A6862}
+.u-feat b{font-weight:500;font-size:17px}
+.u-nav{display:flex;gap:22px;background:rgba(53,68,63,.72);color:#F6F1E5!important;padding:14px 22px;font-size:15px}
+.u-dots{display:flex;gap:7px;background:rgba(53,68,63,.45);border-radius:999px;padding:8px 10px}
+.u-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+.u-dots i.on{background:#fff}
+.u-ring{width:130px;height:130px;border-radius:50%;background:#C3C9DC;display:grid;place-items:center}
 .u-ring svg{position:absolute;inset:6%;width:88%;height:88%;animation:spin 14s linear infinite}
-.u-ring text{font-size:10.5px;letter-spacing:2px;fill:#35443F;font-family:'Figtree',sans-serif}
+.u-ring text{font-size:8.4px;letter-spacing:1.2px;fill:#35443F;font-family:'Figtree',sans-serif}
 .u-ring i{width:16%;height:16%;border-radius:50%;background:#35443F}
 @keyframes spin{to{transform:rotate(360deg)}}
-.u-stars{background:#35443F;color:#E6E8AE!important;border-radius:14px;padding:12px 18px;font-size:20px;letter-spacing:2px}
-.u-stars span{color:#F6F1E5;font-size:15px;letter-spacing:0;margin-left:6px}
-.u-qty{display:flex;align-items:center;gap:18px;background:#fff;border-radius:999px;padding:12px 20px;font-size:20px}
-.u-qty b{font-weight:400}
-.u-serif{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:clamp(40px,5vw,72px);line-height:1;padding:4px 10px}
+.u-serif{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:60px;line-height:1.15;padding:4px 12px 10px}
 .u-cart{width:66px;height:66px;border-radius:20px;background:#fff;display:grid;place-items:center}
 .u-cart svg{width:30px;height:30px}
-.u-tag{background:#35443F;color:#E6E8AE!important;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.u-tag.lime{background:var(--accent);color:#1A1A1A!important}
-.u-swatch{display:flex;gap:6px;background:#fff;border-radius:999px;padding:8px}
-.u-swatch i{width:30px;height:30px;border-radius:50%;display:block}
-.u-quote{background:#F6F1E5;border-radius:18px;padding:18px 24px;font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:28px}
+.u-quote{background:#F6F1E5;border-radius:18px;padding:18px 24px;white-space:normal;width:320px;line-height:1.1;font-family:'Cormorant Garamond',serif!important;font-style:italic;font-size:28px}
 .u-logo{background:#F6F1E5;border-radius:18px;padding:12px 22px;font-family:'Cormorant Garamond',serif!important;font-size:40px}
 .drop-reset{position:absolute;right:16px;top:16px;z-index:5;background:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500;transition:background .3s}
 .drop-reset:hover{background:var(--accent)}
@@ -130,33 +140,36 @@
 </section>
 <section class="sec"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="ui_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="ui_t"></h2><p class="lead muted rv" data-i18n="ui_lead"></p></div>
   <div class="drop rv" id="drop">
-<div class="ui u-btn dark" data-i18n="u_shop"></div>
-<div class="ui u-btn lav" data-i18n="u_learn"></div>
-<div class="ui u-pill"><i></i><span data-i18n="u_best"></span></div>
-<div class="ui u-card"><img src="img/nua/p1.webp" alt="" draggable="false"><div><b>Botanical Glow Serum</b><span>$15.00</span></div></div>
-<div class="ui u-card"><img src="img/nua/p3.webp" alt="" draggable="false"><div><b>Nourish &amp; Calm Toner</b><span>$19.00</span></div></div>
-<div class="ui u-ring"><svg viewBox="0 0 100 100"><defs><path id="rp" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#rp">IN TOWN · BEST SKINCARE ·</textPath></text></svg><i></i></div>
-<div class="ui u-stars">★★★★★ <span>4.9</span></div>
-<div class="ui u-qty"><b>−</b><span>1</span><b>+</b></div>
-<div class="ui u-serif" data-i18n="u_glow"></div>
-<div class="ui u-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
-<div class="ui u-btn line" data-i18n="u_add"></div>
-<div class="ui u-tag" data-i18n="u_new"></div>
-<div class="ui u-swatch"><i style="background:#E6E8AE"></i><i style="background:#C3C9DC"></i><i style="background:#35443F"></i></div>
-<div class="ui u-quote" data-i18n="u_quote"></div>
-<div class="ui u-tag lime" data-i18n="u_free"></div>
-<div class="ui u-logo">Nua</div><button class="drop-reset" data-i18n="ui_reset"></button></div>
+<img class="ui ui-img" src="img/nua/ui/ui-01.png" alt="" draggable="false" style="--w:167px;--h:55px;border-radius:0px">
+<img class="ui ui-img" src="img/nua/ui/ui-03.png" alt="" draggable="false" style="--w:306px;--h:57px;border-radius:0px">
+<img class="ui ui-img" src="img/nua/ui/ui-04.png" alt="" draggable="false" style="--w:169px;--h:51px;border-radius:0px">
+<img class="ui ui-img" src="img/nua/ui/ui-05.png" alt="" draggable="false" style="--w:200px;--h:355px;border-radius:18px">
+<img class="ui ui-img" src="img/nua/ui/ui-06.png" alt="" draggable="false" style="--w:200px;--h:355px;border-radius:18px">
+<img class="ui ui-img" src="img/nua/ui/ui-07.png" alt="" draggable="false" style="--w:130px;--h:130px;border-radius:50%">
+<img class="ui ui-img" src="img/nua/ui/ui-08.png" alt="" draggable="false" style="--w:300px;--h:173px;border-radius:16px">
+<img class="ui ui-img" src="img/nua/ui/ui-09.png" alt="" draggable="false" style="--w:192px;--h:60px;border-radius:999px">
+<img class="ui ui-img" src="img/nua/ui/ui-10.png" alt="" draggable="false" style="--w:196px;--h:109px;border-radius:16px">
+<img class="ui ui-img" src="img/nua/ui/ui-11.png" alt="" draggable="false" style="--w:169px;--h:109px;border-radius:16px">
+<img class="ui ui-img" src="img/nua/ui/ui-12.png" alt="" draggable="false" style="--w:195px;--h:109px;border-radius:16px">
+<img class="ui ui-img" src="img/nua/ui/ui-13.png" alt="" draggable="false" style="--w:352px;--h:83px;border-radius:0px">
+<img class="ui ui-img" src="img/nua/ui/ui-14.png" alt="" draggable="false" style="--w:320px;--h:98px;border-radius:18px">
+<img class="ui ui-img" src="img/nua/ui/ui-15.png" alt="" draggable="false" style="--w:311px;--h:50px;border-radius:0px">
+<img class="ui ui-img" src="img/nua/ui/ui-16.png" alt="" draggable="false" style="--w:66px;--h:66px;border-radius:20px">
+<img class="ui ui-img" src="img/nua/ui/ui-17.png" alt="" draggable="false" style="--w:66px;--h:66px;border-radius:20px">
+<img class="ui ui-img" src="img/nua/ui/ui-18.png" alt="" draggable="false" style="--w:61px;--h:25px;border-radius:999px">
+<img class="ui ui-img" src="img/nua/ui/ui-19.png" alt="" draggable="false" style="--w:110px;--h:82px;border-radius:18px">
+<button class="drop-reset" data-i18n="ui_reset"></button></div>
 </section>
 <section class="sec" style="padding-bottom:0"><div class="eyebrow mono rv"><span class="dot"></span><span data-i18n="co_l"></span></div><div class="sec-head"><h2 class="h2 display rv" data-i18n="co_t"></h2><p class="lead muted rv" data-i18n="co_lead"></p></div></section>
 <div class="coll-wrap"><div class="coll-sticky"><div class="coll" id="coll"><div class="cc"><img src="img/nua/c-lavender.webp" alt="" loading="lazy"></div><div class="cc cc-green"><span class="mono">Nua · Skincare</span><p data-i18n="c_glow"></p></div><div class="cc"><img src="img/nua/c-endless.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-everdrop.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-soap.webp" alt="" loading="lazy"></div><div class="cc cc-dark"><b>Nua</b><span>Mindful skincare for <em>modern living</em></span></div><div class="cc"><img src="img/nua/c-guasha.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-facial.webp" alt="" loading="lazy"></div><div class="cc cc-lav"><p data-i18n="c_q"></p><span class="mono">Nua</span></div><div class="cc"><img src="img/nua/c-hands.webp" alt="" loading="lazy"></div><div class="cc"><img src="img/nua/c-tools.webp" alt="" loading="lazy"></div></div></div></div>
 </main>
 <div class="behance rv"><a href="https://www.behance.net/gallery/235593765/Landing-Page-Nua-Skincare" target="_blank" rel="noopener"><span data-i18n="behance"></span><i>↗</i></a></div>
-<a class="next" href="crumb.html" data-cursor="view">
+<a class="next" href="embriologia.html" data-cursor="view">
   <span class="mono" data-i18n="next"></span>
-  <h2 class="display">CRUMB <i>→</i></h2>
+  <h2 class="display">Cátedra de Embriología <i>→</i></h2>
   <div class="row"><span data-i18n="rights"></span><span>Buenos Aires, AR</span></div>
 </a>
-<script>window.PAGE={T:{"es": {"cat": "Diseño web · De Figma a Framer", "sub": "Una marca ficticia de skincare para explorar Framer: diseñé la landing en Figma y la llevé a un sitio funcional y responsive.", "v_type": "Proyecto personal", "v_role": "Diseño web y desarrollo en Framer", "v_tools": "Figma, Framer", "visit": "Visitar la web ↗", "s1_l": "(Sobre el proyecto)", "s1_big": "Nua es una marca basada en la <mark>simplicidad</mark>, lo natural y la frescura. El objetivo: un sitio minimalista que transmita pureza y confianza.", "s1_c1t": "Por qué", "s1_c1": "Quería aprender Framer de punta a punta: pasar de un diseño estático a un sitio publicado, con animaciones e interacciones reales.", "s1_c2t": "En 4 semanas", "s1_c2": "Desde la búsqueda de referencias hasta el sitio publicado, adaptado a compu, tablet y celular.", "y_l": "(Sistema gráfico)", "y_t": "Equilibrio y calma", "y_lead": "Una paleta de tonos suaves y naturales, y dos tipografías: una serif elegante y una sans serif moderna. Pasá el mouse para explorarlas.", "grad": "Degradé", "hover_type": "Pasá el mouse", "sc_l": "(La web)", "sc_t": "Navegala acá mismo", "sc_lead": "Es la web real: scrolleá dentro de la ventana para recorrerla y ver sus animaciones.", "ui_l": "(Componentes)", "ui_t": "Las piezas de la interfaz", "ui_lead": "Botones, etiquetas, tarjetas y detalles que forman el sistema. Arrastralos y tiralos.", "ui_reset": "Volver a soltar", "u_shop": "Comprar", "u_best": "Más vendido", "u_add": "Agregar al carrito", "u_learn": "Conocé más", "u_new": "Nuevo", "u_glow": "Glow naturally", "u_quote": "“Menos es más.”", "u_free": "Envío gratis", "co_l": "(Imagen)", "co_t": "Un universo natural", "co_lead": "Fotografía cálida, mucho aire y producto protagonista. Scrolleá para recorrerlo.", "c_glow": "Glow naturally with mindful skincare.", "c_q": "“Skincare doesn’t have to be complicated.”"}, "en": {"cat": "Web design · From Figma to Framer", "sub": "A fictional skincare brand to explore Framer: I designed the landing page in Figma and turned it into a working, responsive site.", "v_type": "Personal project", "v_role": "Web design & Framer build", "v_tools": "Figma, Framer", "visit": "Visit the website ↗", "s1_l": "(About the project)", "s1_big": "Nua is a brand built on <mark>simplicity</mark>, nature and freshness. The goal: a minimal website that conveys purity and trust.", "s1_c1t": "Why", "s1_c1": "I wanted to learn Framer end to end: going from a static design to a published site with real animations and interactions.", "s1_c2t": "In 4 weeks", "s1_c2": "From gathering references to the published site, adapted to desktop, tablet and mobile.", "y_l": "(Visual system)", "y_t": "Balance and calm", "y_lead": "A palette of soft, natural tones and two typefaces: an elegant serif and a modern sans serif. Hover to explore them.", "grad": "Gradient", "hover_type": "Hover me", "sc_l": "(The website)", "sc_t": "Browse it right here", "sc_lead": "This is the live site: scroll inside the window to explore it and see its animations.", "ui_l": "(Components)", "ui_t": "The pieces of the interface", "ui_lead": "Buttons, tags, cards and details that make up the system. Drag them and toss them around.", "ui_reset": "Drop again", "u_shop": "Shop now", "u_best": "Best seller", "u_add": "Add to cart", "u_learn": "Learn more", "u_new": "New", "u_glow": "Glow naturally", "u_quote": "“Less is more.”", "u_free": "Free shipping", "co_l": "(Imagery)", "co_t": "A natural universe", "co_lead": "Warm photography, plenty of space and the product front and center. Scroll to browse it.", "c_glow": "Glow naturally with mindful skincare.", "c_q": "“Skincare doesn’t have to be complicated.”"}}};document.addEventListener("click",e=>{const t=e.target.closest(".ds-type"); if(t) t.classList.toggle("on");});
+<script>window.PAGE={T:{"es": {"cat": "Diseño web · De Figma a Framer", "sub": "Una marca ficticia de skincare para explorar Framer: diseñé la landing en Figma y la llevé a un sitio funcional y responsive.", "v_type": "Proyecto personal", "v_role": "Diseño web y desarrollo en Framer", "v_tools": "Figma, Framer", "visit": "Visitar la web ↗", "s1_l": "(Sobre el proyecto)", "s1_big": "Nua es una marca basada en la <mark>simplicidad</mark>, lo natural y la frescura. El objetivo: un sitio minimalista que transmita pureza y confianza.", "s1_c1t": "Por qué", "s1_c1": "Quería aprender Framer de punta a punta: pasar de un diseño estático a un sitio publicado, con animaciones e interacciones reales.", "s1_c2t": "En 4 semanas", "s1_c2": "Desde la búsqueda de referencias hasta el sitio publicado, adaptado a compu, tablet y celular.", "y_l": "(Sistema gráfico)", "y_t": "Equilibrio y calma", "y_lead": "Una paleta de tonos suaves y naturales, y dos tipografías: una serif elegante y una sans serif moderna. Pasá el mouse para explorarlas.", "grad": "Degradé", "hover_type": "Pasá el mouse", "sc_l": "(La web)", "sc_t": "Navegala acá mismo", "sc_lead": "Es la web real: scrolleá dentro de la ventana para recorrerla y ver sus animaciones.", "ui_l": "(Componentes)", "ui_t": "Las piezas de la interfaz", "ui_lead": "Botones, tarjetas, íconos y testimonios, tal cual están en el sitio. Arrastralos y tiralos.", "ui_reset": "Volver a soltar", "u_shop": "Comprar", "u_best": "Más vendido", "u_add": "Agregar al carrito", "u_learn": "Conocé más", "u_new": "Nuevo", "u_glow": "Glow naturally", "u_quote": "“Menos es más.”", "u_free": "Envío gratis", "co_l": "(Imagen)", "co_t": "Un universo natural", "co_lead": "Fotografía cálida, mucho aire y producto protagonista. Scrolleá para recorrerlo.", "c_glow": "Glow naturally with mindful skincare.", "c_q": "“Skincare doesn’t have to be complicated.”"}, "en": {"cat": "Web design · From Figma to Framer", "sub": "A fictional skincare brand to explore Framer: I designed the landing page in Figma and turned it into a working, responsive site.", "v_type": "Personal project", "v_role": "Web design & Framer build", "v_tools": "Figma, Framer", "visit": "Visit the website ↗", "s1_l": "(About the project)", "s1_big": "Nua is a brand built on <mark>simplicity</mark>, nature and freshness. The goal: a minimal website that conveys purity and trust.", "s1_c1t": "Why", "s1_c1": "I wanted to learn Framer end to end: going from a static design to a published site with real animations and interactions.", "s1_c2t": "In 4 weeks", "s1_c2": "From gathering references to the published site, adapted to desktop, tablet and mobile.", "y_l": "(Visual system)", "y_t": "Balance and calm", "y_lead": "A palette of soft, natural tones and two typefaces: an elegant serif and a modern sans serif. Hover to explore them.", "grad": "Gradient", "hover_type": "Hover me", "sc_l": "(The website)", "sc_t": "Browse it right here", "sc_lead": "This is the live site: scroll inside the window to explore it and see its animations.", "ui_l": "(Components)", "ui_t": "The pieces of the interface", "ui_lead": "Buttons, cards, icons and testimonials, exactly as they appear on the site. Drag them and toss them around.", "ui_reset": "Drop again", "u_shop": "Shop now", "u_best": "Best seller", "u_add": "Add to cart", "u_learn": "Learn more", "u_new": "New", "u_glow": "Glow naturally", "u_quote": "“Less is more.”", "u_free": "Free shipping", "co_l": "(Imagery)", "co_t": "A natural universe", "co_lead": "Warm photography, plenty of space and the product front and center. Scroll to browse it.", "c_glow": "Glow naturally with mindful skincare.", "c_q": "“Skincare doesn’t have to be complicated.”"}}};document.addEventListener("click",e=>{const t=e.target.closest(".ds-type"); if(t) t.classList.toggle("on");});
 (function(){const d=document.getElementById("navScroll"); if(!d) return;
   d.addEventListener("wheel",e=>{ const max=d.scrollHeight-d.clientHeight, dy=e.deltaY;
     if((dy>0&&d.scrollTop<max-1)||(dy<0&&d.scrollTop>0)){ d.scrollTop=Math.max(0,Math.min(max,d.scrollTop+dy)); e.preventDefault(); e.stopPropagation(); } },{passive:false});})();

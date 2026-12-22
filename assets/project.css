@@ -250,3 +250,15 @@ html[lang=en] .lang i{transform:translateX(40px)}
 .live .live-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .live .live-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}
 .live .live-scroll img{width:100%;height:auto;display:block}
+
+/* menú de secciones (páginas largas) */
+.secnav{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:60;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);transition:transform .7s var(--ease);overflow:hidden;max-width:calc(100vw - 24px)}
+.secnav.show{transform:translate(-50%,0)}
+.secnav a{position:relative;z-index:1;display:flex;gap:6px;align-items:baseline;padding:9px 14px;border-radius:999px;font-size:13px;color:#5f6662;white-space:nowrap;transition:color .35s,background .35s}
+.secnav a span{font-size:10.5px;opacity:.6}
+.secnav a b{font-weight:600}
+.secnav a:hover{color:var(--ink)}
+.secnav a.on{background:var(--nav-c,var(--pc));color:var(--nav-ink,#fff)}
+.secnav a.on span{opacity:.75}
+.secnav-prog{position:absolute;left:0;bottom:0;height:2px;background:var(--nav-c,var(--pc));width:0}
+@media (max-width:760px){ .secnav{bottom:12px} .secnav a{padding:8px 10px} .secnav a b{display:none} .secnav a.on b{display:inline} }

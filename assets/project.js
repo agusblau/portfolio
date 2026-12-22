@@ -1,3 +1,4 @@
+try{ sessionStorage.setItem("ab_seen","1"); }catch(_){}
 /* =========================================================
    Funciones compartidas de las páginas de proyecto
    Cada página define window.PAGE = { T:{es:{...},en:{...}} }
@@ -130,6 +131,29 @@ $$(".count").forEach(el=>cio.observe(el));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ const pr=v.play(); pr&&pr.catch(()=>{}); } else v.pause(); }),{threshold:.25});
 $$("video[data-auto]").forEach(v=>{ v.muted=true; v.playsInline=true; vio.observe(v); });
 
+
+/* ---------- menú de secciones (páginas largas) ----------
+   Cada sección con data-nav="clave" (clave de traducción) suma un botón. */
+const navSecs=$$("[data-nav]");
+let secnav=null, navLinks=[];
+if(navSecs.length>=3){
+  secnav=document.createElement("nav"); secnav.className="secnav"; secnav.setAttribute("aria-label","Secciones");
+  secnav.innerHTML=navSecs.map((el,i)=>`<a href="#" data-i="${i}"><span>${String(i+1).padStart(2,"0")}</span><b data-i18n="${el.dataset.nav}"></b></a>`).join("")+'<i class="secnav-prog"></i>';
+  document.body.appendChild(secnav);
+  navLinks=$$("a",secnav);
+  navLinks.forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); const el=navSecs[+a.dataset.i];
+    if(lenis) lenis.scrollTo(el,{offset:-70,duration:1.4}); else el.scrollIntoView({behavior:"smooth"}); }));
+}
+function navTick(){
+  if(!secnav) return;
+  const h=innerHeight, first=navSecs[0].getBoundingClientRect(), endEl=$(".next")||$("main"), end=endEl.getBoundingClientRect();
+  secnav.classList.toggle("show", first.top<h*.55 && end.top>h*.75);
+  let cur=0; navSecs.forEach((el,i)=>{ if(el.getBoundingClientRect().top<h*.45) cur=i; });
+  navLinks.forEach((a,i)=>a.classList.toggle("on",i===cur));
+  const top=first.top+scrollY, bot=end.top+scrollY-h;
+  $(".secnav-prog",secnav).style.width=(clamp((scrollY-top+h*.55)/(bot-top+h*.55),0,1)*100)+"%";
+}
+
 /* ---------- bucle ---------- */
 const scrollers=$$(".scroller-wrap");
 const par=$$("[data-par]");
@@ -145,6 +169,7 @@ function tick(t){
   });
   par.forEach(el=>{ const r=el.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
     const p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1)-.5; el.style.transform=`translate3d(0,${p*+el.dataset.par}px,0)`; });
+  navTick();
   P.tick&&P.tick(t);
   requestAnimationFrame(tick);
 }

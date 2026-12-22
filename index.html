@@ -56,6 +56,18 @@ img{display:block;max-width:100%}
 .intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
 .intro-stack{position:relative;width:min(24vw,300px);aspect-ratio:4/5}
 .intro-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;clip-path:inset(100% 0 0 0)}
+
+/* intro 3D: anillo de imágenes girando detrás del nombre */
+.intro{overflow:hidden}
+.i3d{position:absolute;inset:0;z-index:1;perspective:1200px;perspective-origin:50% 50%;display:grid;place-items:center;pointer-events:none}
+.i3d-ring{position:relative;width:0;height:0;transform-style:preserve-3d}
+.i3d-ring figure{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);margin:0;border-radius:6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:0}
+.i3d-ring img{width:100%;height:100%;object-fit:cover;display:block}
+.i3d-name{position:relative;z-index:3;font-size:clamp(54px,11vw,190px);line-height:.95;letter-spacing:-.045em;text-align:center;overflow:hidden;padding:0 .05em .08em;white-space:nowrap}
+.i3d-name > span{display:block;transform:translateY(105%)}
+.i3d-name b{color:#B79CFF;font-weight:inherit}
+@media (max-width:700px){ .i3d{perspective:700px} }
+.intro-count,.intro-label{z-index:3}
 .intro-count{position:absolute;right:var(--pad);bottom:var(--pad);font-family:var(--display);font-stretch:var(--display-stretch);font-weight:600;font-size:clamp(64px,12vw,180px);line-height:.8;letter-spacing:-.04em}
 .intro-label{position:absolute;left:var(--pad);bottom:var(--pad)}
 .intro-label span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
@@ -274,7 +286,8 @@ footer{margin-top:clamp(100px,14vw,200px);background:var(--ink);color:var(--bg);
 
 <!-- INTRO -->
 <div class="intro" aria-hidden="true">
-  <div class="intro-stack"></div>
+  <div class="i3d"><div class="i3d-ring"></div></div>
+  <h2 class="i3d-name display"><span>Agustina Blau<b>.</b></span></h2>
   <p class="intro-label mono"><span></span>Agustina Blau — Portfolio ’26</p>
   <div class="intro-count">000</div>
 </div>
@@ -439,11 +452,10 @@ const T = {
 const PROJECTS = [
   {id:"embriologia", t:{es:"Cátedra de Embriología",en:"Embryology Department"}, y:"2026", c:{es:"Campus + tutor IA · Sistema de diseño",en:"Campus + AI tutor · Design system"}, url:"embriologia.html", cover:"img/covers2/embriologia.webp"},
   {id:"servigraff",t:{es:"Servigraff",en:"Servigraff"}, y:"2026", c:{es:"Rediseño de Instagram",en:"Instagram redesign"}, url:"servigraff.html", cover:"img/covers2/servigraff.webp", tall:true},
-  {id:"nua",       t:{es:"Nua Skincare",en:"Nua Skincare"}, y:"2025", c:{es:"Diseño web · Framer",en:"Web design · Framer"}, url:"nua.html", cover:"img/covers2/nua.webp"},
+  {id:"brota",     t:{es:"Brota",en:"Brota"}, y:"2026", c:{es:"App mobile · UX/UI",en:"Mobile app · UX/UI"}, url:"brota.html", cover:"img/covers2/brota.webp"},
+  {id:"byaurea",   t:{es:"ByÁurea",en:"ByÁurea"}, y:"2024", c:{es:"UX/UI · Proyecto transmedia · Tesis",en:"UX/UI · Transmedia project · Thesis"}, url:"byaurea.html", cover:"img/covers2/byaurea.webp"},
   {id:"crumb",     t:{es:"CRUMB",en:"CRUMB"}, y:"2025", c:{es:"Branding",en:"Branding"}, url:"crumb.html", cover:"img/covers2/crumb.webp"},
-  {id:"byaurea",   t:{es:"ByÁurea",en:"ByÁurea"}, y:"2024", c:{es:"UX/UI · Proyecto transmedia · Tesis",en:"UX/UI · Transmedia project · Thesis"}, soon:true, be:"https://www.behance.net/gallery/221304125/Trabajo-Final-Diseno-Multimedia-UADE-2024", cover:"img/covers2/byaurea.webp"},
-  {id:"brota",     t:{es:"Brota",en:"Brota"}, y:"2026", c:{es:"App mobile · UX/UI",en:"Mobile app · UX/UI"}, soon:true, be:"https://www.behance.net/gallery/247641219/Brota-Mobile-App-UXUI", cover:"img/covers2/brota.webp"},
-  {id:"playon",    t:{es:"Play On",en:"Play On"}, y:"2024", c:{es:"UX/UI · App mobile · Gamificación",en:"UX/UI · Mobile app · Gamification"}, soon:true, be:"https://www.behance.net/gallery/223139641/Play-On-Aplicacion-Mobile", cover:"img/covers2/playon.webp"}
+  {id:"nua",       t:{es:"Nua Skincare",en:"Nua Skincare"}, y:"2025", c:{es:"Diseño web · Framer",en:"Web design · Framer"}, url:"nua.html", cover:"img/covers2/nua.webp"}
 ];
 
 /* =========================================================
@@ -477,6 +489,7 @@ function fakeImage(i,w=800,h=1000,variant=0){
   return cv.toDataURL("image/jpeg",.86);
 }
 const IMG=PROJECTS.map((p,i)=>p.cover||fakeImage(i));
+const INTRO_IMG=[...IMG,"img/crumb/hq-tote-1.webp","img/servigraff/post-promos-1.webp","img/nua/c-lavender.webp","img/brota2/h-home.webp","img/moodle/propuesta.webp","img/crumb/hq-taza.webp","img/servigraff/post-historia-1.webp","img/nua/c-facial.webp","img/chatbot/poster-hq.webp","img/crumb/hq-sign-1.webp","img/nua/c-soap.webp","img/servigraff/post-exeland-1.webp","img/brota2/h-comunidad.webp","img/crumb/hq-menu-frente.webp"];
 const applyImgs=()=>$$("[data-img]").forEach(el=>el.style.backgroundImage=`url(${IMG[+el.dataset.img]})`);
 
 /* =========================================================
@@ -691,25 +704,39 @@ function heroIn(){
   gsap.fromTo(".hero h1 em",{"--u":0},{"--u":1,duration:1,delay:.9,ease:"expo.out"});
   gsap.from(".nav > *",{y:-20,opacity:0,duration:1,stagger:.05,delay:.3,ease:"expo.out",clearProps:"all"});
 }
-function finishIntro(){ document.documentElement.classList.remove("is-loading"); $(".intro").style.display="none"; lenis?.start(); }
-function runIntro(){
+function finishIntro(){ try{ sessionStorage.setItem("ab_seen","1"); }catch(_){} document.documentElement.classList.remove("is-loading"); $(".intro").style.display="none"; lenis?.start(); }
+function runIntro(force){
   let seen=false; try{ const nav=(performance.getEntriesByType("navigation")[0]||{}).type;
     const fromSite=document.referrer && new URL(document.referrer).origin===location.origin;
-    seen = nav!=="reload" && fromSite; }catch(_){}
+    let ss=false; try{ ss=sessionStorage.getItem("ab_seen")==="1"; }catch(_){}
+    seen = nav!=="reload" && (fromSite || ss); }catch(_){}
+  if(force) seen=false;
   if(seen){ finishIntro(); heroIn(); if(location.hash.length>1){ const t=$(location.hash); if(t) setTimeout(()=>lenis?lenis.scrollTo(t,{immediate:true}):t.scrollIntoView(),60); } return; }
-  const stack=$(".intro-stack"); stack.innerHTML=IMG.map(s=>`<img src="${s}" alt="">`).join("");
-  const imgs=$$("img",stack), count=$(".intro-count");
-  if(!hasGsap||reduce){ finishIntro(); return; }
+  if(!hasGsap||reduce){ finishIntro(); heroIn&&heroIn(); return; }
+  const intro=$(".intro"); intro.style.display=""; gsap.set(intro,{opacity:1,yPercent:0}); gsap.set(".intro-count, .intro-label",{opacity:1}); gsap.set(".i3d-name > span",{y:"105%"});
+  lenis?.scrollTo(0,{immediate:true}); lenis?.stop();
   document.documentElement.classList.add("is-loading");
-  const tl=gsap.timeline(), step=.28;
-  imgs.forEach((im,i)=>{ tl.to(im,{clipPath:"inset(0% 0 0 0)",duration:.55,ease:"expo.out"},i*step); tl.fromTo(im,{scale:1.25},{scale:1,duration:.8,ease:"expo.out"},i*step); });
+  const ring=$(".i3d-ring"), count=$(".intro-count"), mob=innerWidth<700;
+  const N=mob?9:12, ROWS=mob?3:3, W=mob?96:Math.min(innerWidth*.105,170), H=W*1.3, R=mob?260:Math.min(innerWidth*.44,640);
+  ring.style.setProperty("--w",W+"px"); ring.style.setProperty("--h",H+"px");
+  let html="", k=0;
+  for(let r=0;r<ROWS;r++) for(let i=0;i<N;i++){ const a=i*360/N+(r%2)*(180/N), y=(r-(ROWS-1)/2)*(H*1.12);
+    html+=`<figure style="transform:rotateY(${a}deg) translateZ(${R}px) translateY(${y}px)"><img src="${INTRO_IMG[k++%INTRO_IMG.length]}" alt=""></figure>`; }
+  ring.innerHTML=html;
+  const figs=$$("figure",ring);
+  const tl=gsap.timeline();
+  gsap.set(ring,{rotationY:-40,rotationX:-6,z:-R*.35});
+  tl.to(figs,{opacity:1,duration:.7,ease:"power2.out",stagger:{each:.025,from:"random"}},0);
+  tl.to(ring,{rotationY:70,duration:3.6,ease:"power2.inOut"},0);
+  tl.to(".i3d-name > span",{y:0,duration:1.1,ease:"expo.out"},.35);
   const o={v:0};
-  tl.to(o,{v:100,duration:imgs.length*step+.3,ease:"power2.inOut",onUpdate:()=>count.textContent=String(Math.round(o.v)).padStart(3,"0")},0);
-  tl.to(imgs,{x:i=>(i-(imgs.length-1)/2)*Math.min(innerWidth*.12,160),y:i=>Math.sin(i*1.3)*40,rotation:i=>(i-(imgs.length-1)/2)*4,duration:.9,ease:"expo.inOut",stagger:.02},"+=.15");
-  tl.to(imgs,{yPercent:-160,opacity:0,duration:.8,ease:"expo.in",stagger:.035},"+=.1");
-  tl.to(".intro-count, .intro-label",{opacity:0,duration:.4},"<");
-  tl.to(".intro",{yPercent:-100,duration:1,ease:"expo.inOut"},"-=.35");
-  tl.add(heroIn,"-=.55"); tl.add(finishIntro);
+  tl.to(o,{v:100,duration:3,ease:"power2.inOut",onUpdate:()=>count.textContent=String(Math.round(o.v)).padStart(3,"0")},0);
+  tl.to(ring,{z:R*1.1,duration:1.1,ease:"expo.in"},2.75);
+  tl.to(figs,{opacity:0,duration:.6,ease:"power1.in"},3.15);
+  tl.to(".i3d-name > span",{y:"-105%",duration:.7,ease:"expo.in"},3.1);
+  tl.to(".intro-count, .intro-label",{opacity:0,duration:.4},3.1);
+  tl.to(".intro",{opacity:0,duration:.6,ease:"power1.out"},3.6);
+  tl.add(heroIn,3.55); tl.add(finishIntro);
 }
 
 const fadeEl=$(".fade");
@@ -718,7 +745,8 @@ document.addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(!
 addEventListener("pageshow",e=>{ if(e.persisted){ flyer.style.display="none"; fadeEl.classList.add("out"); lenis?.start(); } });
 requestAnimationFrame(()=>requestAnimationFrame(()=>fadeEl.classList.add("out")));
 applyLang(); clock(); setInterval(clock,10000);
-centerBoard(); requestAnimationFrame(tick); runIntro();
+centerBoard(); requestAnimationFrame(tick); runIntro(/[?&]intro\b/.test(location.search));
+
 </script>
 </body>
 </html>
