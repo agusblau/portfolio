@@ -489,7 +489,7 @@ function fakeImage(i,w=800,h=1000,variant=0){
   return cv.toDataURL("image/jpeg",.86);
 }
 const IMG=PROJECTS.map((p,i)=>p.cover||fakeImage(i));
-const INTRO_IMG=[...IMG,"img/crumb/hq-tote-1.webp","img/servigraff/post-promos-1.webp","img/nua/c-lavender.webp","img/brota2/h-home.webp","img/moodle/propuesta.webp","img/crumb/hq-taza.webp","img/servigraff/post-historia-1.webp","img/nua/c-facial.webp","img/chatbot/poster-hq.webp","img/crumb/hq-sign-1.webp","img/nua/c-soap.webp","img/servigraff/post-exeland-1.webp","img/brota2/h-comunidad.webp","img/crumb/hq-menu-frente.webp"];
+const INTRO_IMG=[...IMG,"img/crumb/hq-tote-1.webp","img/servigraff/post-promos-1.webp","img/aurea/parada.webp","img/brota2/h-home.webp","img/moodle/propuesta.webp","img/crumb/hq-taza.webp","img/servigraff/post-historia-1.webp","img/aurea/afiches.webp","img/chatbot/poster-hq.webp","img/crumb/hq-sign-1.webp","img/aurea/story-1.webp","img/servigraff/post-exeland-1.webp","img/brota2/h-comunidad.webp","img/crumb/hq-menu-frente.webp"];
 const applyImgs=()=>$$("[data-img]").forEach(el=>el.style.backgroundImage=`url(${IMG[+el.dataset.img]})`);
 
 /* =========================================================
