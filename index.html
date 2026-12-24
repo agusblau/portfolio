@@ -57,16 +57,6 @@ img{display:block;max-width:100%}
 .intro-stack{position:relative;width:min(24vw,300px);aspect-ratio:4/5}
 .intro-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;clip-path:inset(100% 0 0 0)}
 
-/* intro 3D: anillo de imágenes girando detrás del nombre */
-.intro{overflow:hidden}
-.i3d{position:absolute;inset:0;z-index:1;perspective:1200px;perspective-origin:50% 50%;display:grid;place-items:center;pointer-events:none}
-.i3d-ring{position:relative;width:0;height:0;transform-style:preserve-3d}
-.i3d-ring figure{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);margin:0;border-radius:6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:0}
-.i3d-ring img{width:100%;height:100%;object-fit:cover;display:block}
-.i3d-name{position:relative;z-index:3;font-size:clamp(54px,11vw,190px);line-height:.95;letter-spacing:-.045em;text-align:center;overflow:hidden;padding:0 .05em .08em;white-space:nowrap}
-.i3d-name > span{display:block;transform:translateY(105%)}
-.i3d-name b{color:#B79CFF;font-weight:inherit}
-@media (max-width:700px){ .i3d{perspective:700px} }
 .intro-count,.intro-label{z-index:3}
 .intro-count{position:absolute;right:var(--pad);bottom:var(--pad);font-family:var(--display);font-stretch:var(--display-stretch);font-weight:600;font-size:clamp(64px,12vw,180px);line-height:.8;letter-spacing:-.04em}
 .intro-label{position:absolute;left:var(--pad);bottom:var(--pad)}
@@ -131,8 +121,9 @@ html[lang=en] .lang i{transform:translateX(40px)}
 .hero .dot{color:var(--accent);-webkit-text-stroke:2px var(--ink)}
 .hero h1 em{font-style:normal;position:relative;white-space:nowrap}
 .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.05em;height:.2em;background:var(--accent);z-index:-1;transform-origin:left;transform:scaleX(var(--u,1))}
-.hero-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
-.hero-meta p:first-child{max-width:30ch}
+.hero-label{color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:-12px;display:flex;align-items:center;gap:10px}
+.hero-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--ink)}
+.hero-meta{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:20px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
 .hero-meta .mono{color:var(--muted);display:block;margin-bottom:4px}
 .hero-meta .scroll{justify-self:end;align-self:end;display:flex;align-items:center;gap:8px}
 .hero-meta .scroll i{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-style:normal;animation:bob 2s var(--ease) infinite}
@@ -280,14 +271,17 @@ footer{margin-top:clamp(100px,14vw,200px);background:var(--ink);color:var(--bg);
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* tipografía: sin viudas */
+p,li,figcaption,blockquote,dd{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
 </style>
 </head>
 <body>
 
 <!-- INTRO -->
 <div class="intro" aria-hidden="true">
-  <div class="i3d"><div class="i3d-ring"></div></div>
-  <h2 class="i3d-name display"><span>Agustina Blau<b>.</b></span></h2>
+  <div class="intro-stack"></div>
   <p class="intro-label mono"><span></span>Agustina Blau — Portfolio ’26</p>
   <div class="intro-count">000</div>
 </div>
@@ -311,15 +305,17 @@ footer{margin-top:clamp(100px,14vw,200px);background:var(--ink);color:var(--bg);
 <main id="top">
   <!-- HERO -->
   <section class="hero">
+    <p class="mono hero-label" data-i18n="h_label"></p>
     <h1 class="display">
       <span class="line"><span class="line-in" data-i18n="h1_1"></span></span>
       <span class="line"><span class="line-in" data-i18n="h1_2"></span></span>
       <span class="line"><span class="line-in" data-i18n="h1_3"></span></span>
     </h1>
     <div class="hero-meta">
-      <p><span class="mono" data-i18n="m_hi"></span><span data-i18n="m_bio"></span></p>
-      <p><span class="mono">(01)</span><span data-i18n="m_1"></span></p>
-      <p><span class="mono">(02)</span><span data-i18n="m_2"></span></p>
+      <p><span class="mono">01</span><span data-i18n="m_1"></span></p>
+      <p><span class="mono">02</span><span data-i18n="m_2"></span></p>
+      <p><span class="mono">03</span><span data-i18n="m_3"></span></p>
+      <p><span class="mono">04</span><span data-i18n="m_4"></span></p>
       <a href="#proyectos" class="scroll mono"><span data-i18n="m_scroll"></span> <i>↓</i></a>
     </div>
   </section>
@@ -337,7 +333,7 @@ footer{margin-top:clamp(100px,14vw,200px);background:var(--ink);color:var(--bg);
   <!-- PROYECTOS -->
   <section id="proyectos">
     <div class="work-head">
-      <h2 class="display"><span data-i18n="work_title"></span><sup>(07)</sup></h2>
+      <h2 class="display"><span data-i18n="work_title"></span><sup>(06)</sup></h2>
     </div>
 
     <div class="mode mode-list on"><div class="list"></div></div>
@@ -402,14 +398,14 @@ footer{margin-top:clamp(100px,14vw,200px);background:var(--ink);color:var(--bg);
 const T = {
   es:{
     nav_work:"Proyectos", nav_about:"Sobre mí", nav_contact:"Contacto", lab_fonts:"Títulos",
-    h1_1:'Diseño <span class="pill ui toggle"><i></i></span> experiencias',
-    h1_2:'digitales y <em>marcas</em> <span class="pill dots"><i></i><i></i><i></i></span>',
-    h1_3:'con intención<span class="dot">.</span>',
-    m_hi:"Hola, soy Agus", m_bio:"Diseñadora Multimedia e Interacción (UADE), con base en Buenos Aires.",
-    m_1:"UX/UI y producto digital", m_2:"Branding y contenido", m_scroll:"Ver trabajos",
+    h_label:"Portfolio · Agustina Blau",
+    h1_1:'Pensar, diseñar <span class="pill ui toggle"><i></i></span>',
+    h1_2:'y dar forma a <em>nuevas</em> <span class="pill dots"><i></i><i></i><i></i></span>',
+    h1_3:'experiencias<span class="dot">.</span>',
+    m_1:"Diseñadora multimedia, UADE.", m_2:"UX/UI y experiencias digitales.", m_3:"Identidad visual y comunicación.", m_4:"Buenos Aires, Argentina.", m_scroll:"Ver trabajos",
     about_label:"(Sobre mí)",
-    about:'Soy Agustina, diseñadora curiosa y organizada. Me gusta encontrarle una vuelta nueva a cada desafío: desde una app que se entiende sola hasta una marca con personalidad o un chatbot que enseña embriología.',
-    about_hl:/curiosa|marca|chatbot|app/,
+    about:'Soy Agus, curiosa por naturaleza. Me gusta explorar, conectar ideas y encontrar nuevas formas de resolver desafíos a través del diseño.<br>Me muevo entre UX/UI, diseño visual y comunicación para crear experiencias e identidades con sentido y personalidad.',
+    about_hl:/curiosa|explorar|UX\/UI|personalidad/,
     t_proto:"Prototipado", work_title:"Proyectos", mode_list:"Lista",
     canvas_hint:"Arrastrá para explorar", note:"Proyectos ✶",
     h_end:'¿Querés ver más?<br><a href="#contacto">Escribime →</a>',
@@ -425,14 +421,14 @@ const T = {
   },
   en:{
     nav_work:"Work", nav_about:"About", nav_contact:"Contact", lab_fonts:"Headings",
-    h1_1:'I design <span class="pill ui toggle"><i></i></span> digital',
-    h1_2:'products & <em>brands</em> <span class="pill dots"><i></i><i></i><i></i></span>',
-    h1_3:'with intention<span class="dot">.</span>',
-    m_hi:"Hi, I’m Agus", m_bio:"Multimedia & Interaction Designer (UADE), based in Buenos Aires.",
-    m_1:"UX/UI & digital product", m_2:"Branding & content", m_scroll:"See work",
+    h_label:"Portfolio · Agustina Blau",
+    h1_1:'Thinking, designing <span class="pill ui toggle"><i></i></span>',
+    h1_2:'and shaping <em>new</em> <span class="pill dots"><i></i><i></i><i></i></span>',
+    h1_3:'experiences<span class="dot">.</span>',
+    m_1:"Multimedia designer, UADE.", m_2:"UX/UI and digital experiences.", m_3:"Visual identity and communication.", m_4:"Buenos Aires, Argentina.", m_scroll:"See work",
     about_label:"(About)",
-    about:'I’m Agustina, a curious and organized designer. I love finding a fresh angle on every challenge: from an app that explains itself to a brand with personality or a chatbot that teaches embryology.',
-    about_hl:/curious|brand|chatbot|app/,
+    about:'I’m Agus, curious by nature. I love exploring, connecting ideas and finding new ways to solve challenges through design.<br>I move between UX/UI, visual design and communication to create experiences and identities with meaning and personality.',
+    about_hl:/curious|exploring|UX\/UI|personality/,
     t_proto:"Prototyping", work_title:"Projects", mode_list:"List",
     canvas_hint:"Drag to explore", note:"Projects ✶",
     h_end:'Want to see more?<br><a href="#contacto">Get in touch →</a>',
@@ -453,7 +449,7 @@ const PROJECTS = [
   {id:"embriologia", t:{es:"Cátedra de Embriología",en:"Embryology Department"}, y:"2026", c:{es:"Campus + tutor IA · Sistema de diseño",en:"Campus + AI tutor · Design system"}, url:"embriologia.html", cover:"img/covers2/embriologia.webp"},
   {id:"servigraff",t:{es:"Servigraff",en:"Servigraff"}, y:"2026", c:{es:"Rediseño de Instagram",en:"Instagram redesign"}, url:"servigraff.html", cover:"img/covers2/servigraff.webp", tall:true},
   {id:"brota",     t:{es:"Brota",en:"Brota"}, y:"2026", c:{es:"App mobile · UX/UI",en:"Mobile app · UX/UI"}, url:"brota.html", cover:"img/covers2/brota.webp"},
-  {id:"byaurea",   t:{es:"ByÁurea",en:"ByÁurea"}, y:"2024", c:{es:"UX/UI · Proyecto transmedia · Tesis",en:"UX/UI · Transmedia project · Thesis"}, url:"byaurea.html", cover:"img/covers2/byaurea.webp"},
+  {id:"byaurea",   t:{es:"ByÁurea",en:"ByÁurea"}, y:"2024", c:{es:"UX/UI · Proyecto transmedia · Tesis",en:"UX/UI · Transmedia project · Thesis"}, url:"byaurea.html", cover:"img/covers2/byaurea-3.webp"},
   {id:"crumb",     t:{es:"CRUMB",en:"CRUMB"}, y:"2025", c:{es:"Branding",en:"Branding"}, url:"crumb.html", cover:"img/covers2/crumb.webp"},
   {id:"nua",       t:{es:"Nua Skincare",en:"Nua Skincare"}, y:"2025", c:{es:"Diseño web · Framer",en:"Web design · Framer"}, url:"nua.html", cover:"img/covers2/nua.webp"}
 ];
@@ -489,7 +485,6 @@ function fakeImage(i,w=800,h=1000,variant=0){
   return cv.toDataURL("image/jpeg",.86);
 }
 const IMG=PROJECTS.map((p,i)=>p.cover||fakeImage(i));
-const INTRO_IMG=[...IMG,"img/crumb/hq-tote-1.webp","img/servigraff/post-promos-1.webp","img/aurea/parada.webp","img/brota2/h-home.webp","img/moodle/propuesta.webp","img/crumb/hq-taza.webp","img/servigraff/post-historia-1.webp","img/aurea/afiches.webp","img/chatbot/poster-hq.webp","img/crumb/hq-sign-1.webp","img/aurea/story-1.webp","img/servigraff/post-exeland-1.webp","img/brota2/h-comunidad.webp","img/crumb/hq-menu-frente.webp"];
 const applyImgs=()=>$$("[data-img]").forEach(el=>el.style.backgroundImage=`url(${IMG[+el.dataset.img]})`);
 
 /* =========================================================
@@ -519,12 +514,25 @@ function renderProjects(){
 }
 let words=[], lastWords=-1;
 function renderAbout(){
-  const el=$("#aboutText"); el.innerHTML=tr("about"); const out=[];
+  const el=$("#aboutText"); el.innerHTML=tr("about").replace(/ (\S+)$/,"\u00a0$1"); const out=[];
   el.childNodes.forEach(n=>{
     if(n.nodeType===3) n.textContent.split(/(\s+)/).forEach(w=>{ out.push(!w.trim()?w:`<span class="w${tr("about_hl").test(w)?" hl":""}">${w}</span>`); });
     else out.push(`<span class="w">${n.outerHTML}</span>`);
   });
   el.innerHTML=out.join(""); words=$$("#aboutText .w"); lastWords=-1;
+}
+/* sin palabras viudas: une las dos últimas palabras de cada bloque de texto */
+function noWidows(root){
+  (root||document).querySelectorAll("p,h1,h2,h3,h4,li,figcaption,blockquote,dd,.lead,.big").forEach(el=>{
+    if(el.closest(".nav,.secnav,.intro,.marquee,button") || el.matches(".hero h1")) return;
+    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[]; let n; while(n=walk.nextNode()) nodes.push(n);
+    let full=""; const map=[]; nodes.forEach((nd,i)=>{ for(let k=0;k<nd.nodeValue.length;k++) map.push([i,k]); full+=nd.nodeValue; });
+    const end=full.replace(/\s+$/,"").length; if(!end) return;
+    const words=full.slice(0,end).trim().split(/\s+/); if(words.length<3 || words[words.length-1].length>14) return;
+    let j=end-1; while(j>=0 && !/\s/.test(full[j])) j--; if(j<0 || full[j]==="\u00a0") return;
+    let s=j; while(s>0 && /\s/.test(full[s-1])) s--;
+    for(let k=j;k>=s;k--){ const [ni,off]=map[k], nd=nodes[ni], v=nd.nodeValue; nd.nodeValue=v.slice(0,off)+(k===s?"\u00a0":"")+v.slice(off+1); }
+  });
 }
 function applyLang(){
   const cv=document.querySelector(".cv-link"); if(cv) cv.href=lang==="es"?"docs/Agustina_Blau_CV_ES.pdf":"docs/Agustina_Blau_CV_EN.pdf";
@@ -534,6 +542,7 @@ function applyLang(){
   renderAbout(); renderProjects(); applyImgs();
   if(kase.classList.contains("open")) fillCase(openIdx);
   layoutH();
+  noWidows();
 }
 function setLang(l){
   if(l===lang) return; lang=l; store.set("lang",l);
@@ -699,6 +708,7 @@ function clock(){ const t=new Date().toLocaleTimeString(lang==="es"?"es-AR":"en-
 function heroIn(){
   if(!hasGsap) return;
   gsap.from(".hero .line-in",{yPercent:110,duration:1.3,stagger:.09,ease:"expo.out"});
+  gsap.fromTo(".hero-label",{y:16,opacity:0},{y:0,opacity:1,duration:1,delay:.2,ease:"expo.out"});
   gsap.from(".hero-meta > *",{y:20,opacity:0,duration:1,stagger:.06,delay:.4,ease:"expo.out"});
   gsap.from(".pill",{scale:0,rotation:-20,duration:1.2,delay:.5,stagger:.1,ease:"expo.out"});
   gsap.fromTo(".hero h1 em",{"--u":0},{"--u":1,duration:1,delay:.9,ease:"expo.out"});
@@ -713,30 +723,20 @@ function runIntro(force){
   if(force) seen=false;
   if(seen){ finishIntro(); heroIn(); if(location.hash.length>1){ const t=$(location.hash); if(t) setTimeout(()=>lenis?lenis.scrollTo(t,{immediate:true}):t.scrollIntoView(),60); } return; }
   if(!hasGsap||reduce){ finishIntro(); heroIn&&heroIn(); return; }
-  const intro=$(".intro"); intro.style.display=""; gsap.set(intro,{opacity:1,yPercent:0}); gsap.set(".intro-count, .intro-label",{opacity:1}); gsap.set(".i3d-name > span",{y:"105%"});
+  const intro=$(".intro"); intro.style.display=""; gsap.set(intro,{opacity:1,yPercent:0}); gsap.set(".intro-count, .intro-label",{opacity:1});
   lenis?.scrollTo(0,{immediate:true}); lenis?.stop();
   document.documentElement.classList.add("is-loading");
-  const ring=$(".i3d-ring"), count=$(".intro-count"), mob=innerWidth<700;
-  const N=mob?9:12, ROWS=mob?3:3, W=mob?96:Math.min(innerWidth*.105,170), H=W*1.3, R=mob?260:Math.min(innerWidth*.44,640);
-  ring.style.setProperty("--w",W+"px"); ring.style.setProperty("--h",H+"px");
-  let html="", k=0;
-  for(let r=0;r<ROWS;r++) for(let i=0;i<N;i++){ const a=i*360/N+(r%2)*(180/N), y=(r-(ROWS-1)/2)*(H*1.12);
-    html+=`<figure style="transform:rotateY(${a}deg) translateZ(${R}px) translateY(${y}px)"><img src="${INTRO_IMG[k++%INTRO_IMG.length]}" alt=""></figure>`; }
-  ring.innerHTML=html;
-  const figs=$$("figure",ring);
-  const tl=gsap.timeline();
-  gsap.set(ring,{rotationY:-40,rotationX:-6,z:-R*.35});
-  tl.to(figs,{opacity:1,duration:.7,ease:"power2.out",stagger:{each:.025,from:"random"}},0);
-  tl.to(ring,{rotationY:70,duration:3.6,ease:"power2.inOut"},0);
-  tl.to(".i3d-name > span",{y:0,duration:1.1,ease:"expo.out"},.35);
+  const stack=$(".intro-stack"); stack.innerHTML=IMG.map(s=>`<img src="${s}" alt="">`).join("");
+  const imgs=$$("img",stack), count=$(".intro-count");
+  const tl=gsap.timeline(), step=.28;
+  imgs.forEach((im,i)=>{ tl.to(im,{clipPath:"inset(0% 0 0 0)",duration:.55,ease:"expo.out"},i*step); tl.fromTo(im,{scale:1.25},{scale:1,duration:.8,ease:"expo.out"},i*step); });
   const o={v:0};
-  tl.to(o,{v:100,duration:3,ease:"power2.inOut",onUpdate:()=>count.textContent=String(Math.round(o.v)).padStart(3,"0")},0);
-  tl.to(ring,{z:R*1.1,duration:1.1,ease:"expo.in"},2.75);
-  tl.to(figs,{opacity:0,duration:.6,ease:"power1.in"},3.15);
-  tl.to(".i3d-name > span",{y:"-105%",duration:.7,ease:"expo.in"},3.1);
-  tl.to(".intro-count, .intro-label",{opacity:0,duration:.4},3.1);
-  tl.to(".intro",{opacity:0,duration:.6,ease:"power1.out"},3.6);
-  tl.add(heroIn,3.55); tl.add(finishIntro);
+  tl.to(o,{v:100,duration:imgs.length*step+.3,ease:"power2.inOut",onUpdate:()=>count.textContent=String(Math.round(o.v)).padStart(3,"0")},0);
+  tl.to(imgs,{x:i=>(i-(imgs.length-1)/2)*Math.min(innerWidth*.12,160),y:i=>Math.sin(i*1.3)*40,rotation:i=>(i-(imgs.length-1)/2)*4,duration:.9,ease:"expo.inOut",stagger:.02},"+=.15");
+  tl.to(imgs,{yPercent:-160,opacity:0,duration:.8,ease:"expo.in",stagger:.035},"+=.1");
+  tl.to(".intro-count, .intro-label",{opacity:0,duration:.4},"<");
+  tl.to(".intro",{yPercent:-100,duration:1,ease:"expo.inOut"},"-=.35");
+  tl.add(heroIn,"-=.55"); tl.add(finishIntro);
 }
 
 const fadeEl=$(".fade");
