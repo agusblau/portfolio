@@ -209,8 +209,8 @@ html[lang=en] .lang i{transform:translateX(40px)}
 /* siguiente proyecto */
 .next{display:block;margin-top:clamp(90px,11vw,170px);background:var(--ink);color:var(--bg);border-radius:24px 24px 0 0;padding:clamp(50px,8vw,110px) var(--pad) var(--pad);overflow:hidden}
 .next .mono{opacity:.55}
-.next h2{font-size:clamp(64px,14vw,240px);margin-top:14px;display:flex;align-items:center;gap:.15em;transition:color .5s;flex-wrap:wrap}
-.next h2 i{font-style:normal;display:inline-block;transition:transform .7s var(--ease)}
+.next h2{font-size:clamp(44px,13vw,240px);margin-top:14px;display:block;transition:color .5s;text-wrap:balance}
+.next h2 i{font-style:normal;display:inline-block;margin-left:.08em;transition:transform .7s var(--ease)}
 .next:hover h2{color:var(--accent)}
 .next:hover h2 i{transform:translateX(.2em) rotate(-45deg)}
 .next .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(245,243,240,.15);padding-top:20px;margin-top:40px;font-size:14px}
@@ -262,3 +262,14 @@ html[lang=en] .lang i{transform:translateX(40px)}
 .secnav a.on span{opacity:.75}
 .secnav-prog{position:absolute;left:0;bottom:0;height:2px;background:var(--nav-c,var(--pc));width:0}
 @media (max-width:760px){ .secnav{bottom:12px} .secnav a{padding:8px 10px} .secnav a b{display:none} .secnav a.on b{display:inline} }
+
+/* tipografía: sin viudas */
+p,li,figcaption,blockquote,dd{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+
+/* volver arriba */
+.totop{position:fixed;right:24px;bottom:18px;z-index:61;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);color:var(--ink,#1a1a1a);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1),background .3s,color .3s;cursor:pointer}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:#1a1a1a;color:#fff}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){ .totop{right:12px;bottom:70px;width:44px;height:44px} }

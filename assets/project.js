@@ -24,12 +24,26 @@ const tr=k=>T[lang][k];
 window.tr=tr;
 
 /* ---------- idioma ---------- */
+/* sin palabras viudas: une las dos últimas palabras de cada bloque de texto */
+function noWidows(root){
+  (root||document).querySelectorAll("p,h1,h2,h3,h4,li,figcaption,blockquote,dd,.lead,.big").forEach(el=>{
+    if(el.closest(".nav,.secnav,.intro,.marquee,button") || el.matches(".hero h1")) return;
+    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[]; let n; while(n=walk.nextNode()) nodes.push(n);
+    let full=""; const map=[]; nodes.forEach((nd,i)=>{ for(let k=0;k<nd.nodeValue.length;k++) map.push([i,k]); full+=nd.nodeValue; });
+    const end=full.replace(/\s+$/,"").length; if(!end) return;
+    const words=full.slice(0,end).trim().split(/\s+/); if(words.length<3 || words[words.length-1].length>14) return;
+    let j=end-1; while(j>=0 && !/\s/.test(full[j])) j--; if(j<0 || full[j]==="\u00a0") return;
+    let s=j; while(s>0 && /\s/.test(full[s-1])) s--;
+    for(let k=j;k>=s;k--){ const [ni,off]=map[k], nd=nodes[ni], v=nd.nodeValue; nd.nodeValue=v.slice(0,off)+(k===s?"\u00a0":"")+v.slice(off+1); }
+  });
+}
 function applyLang(){
   document.documentElement.lang=lang;
   $$("[data-i18n]").forEach(el=>{const v=T[lang][el.dataset.i18n]; if(v!=null) el.innerHTML=v;});
   $$("[data-i18n-alt]").forEach(el=>{const v=T[lang][el.dataset.i18nAlt]; if(v!=null) el.alt=v;});
   $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   P.onLang&&P.onLang(lang);
+  noWidows();
 }
 function setLang(l){
   if(l===lang) return; lang=l; store.set("lang",l);
@@ -153,6 +167,14 @@ function navTick(){
   const top=first.top+scrollY, bot=end.top+scrollY-h;
   $(".secnav-prog",secnav).style.width=(clamp((scrollY-top+h*.55)/(bot-top+h*.55),0,1)*100)+"%";
 }
+
+
+/* ---------- volver arriba ---------- */
+const toTop=document.createElement("button"); toTop.className="totop"; toTop.setAttribute("aria-label","Volver arriba"); toTop.title="Volver arriba";
+toTop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
+document.body.appendChild(toTop);
+toTop.addEventListener("click",()=>{ if(typeof lenis!=="undefined"&&lenis) lenis.scrollTo(0,{duration:1.4}); else scrollTo({top:0,behavior:"smooth"}); });
+addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>innerHeight*.9),{passive:true});
 
 /* ---------- bucle ---------- */
 const scrollers=$$(".scroller-wrap");

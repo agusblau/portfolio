@@ -320,6 +320,29 @@ section{position:relative}
 .next .row a:hover{color:var(--accent)}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .rv{opacity:1;transform:none} }
+/* menú de secciones (páginas largas) */
+.secnav{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:60;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);transition:transform .7s var(--ease);overflow:hidden;max-width:calc(100vw - 24px)}
+.secnav.show{transform:translate(-50%,0)}
+.secnav a{position:relative;z-index:1;display:flex;gap:6px;align-items:baseline;padding:9px 14px;border-radius:999px;font-size:13px;color:#5f6662;white-space:nowrap;transition:color .35s,background .35s}
+.secnav a span{font-size:10.5px;opacity:.6}
+.secnav a b{font-weight:600}
+.secnav a:hover{color:var(--ink)}
+.secnav a.on{background:#1A1A1A;color:var(--nav-ink,#fff)}
+.secnav a.on span{opacity:.75}
+.secnav-prog{position:absolute;left:0;bottom:0;height:2px;background:#1A1A1A;width:0}
+@media (max-width:760px){ .secnav{bottom:12px} .secnav a{padding:8px 10px} .secnav a b{display:none} .secnav a.on b{display:inline} }
+
+
+/* tipografía: sin viudas */
+p,li,figcaption,blockquote,dd{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+
+/* volver arriba */
+.totop{position:fixed;right:24px;bottom:18px;z-index:61;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);color:var(--ink,#1a1a1a);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1),background .3s,color .3s;cursor:pointer}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:#1a1a1a;color:#fff}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){ .totop{right:12px;bottom:70px;width:44px;height:44px} }
 </style>
 </head>
 <body>
@@ -359,7 +382,7 @@ section{position:relative}
 </section>
 
 <!-- DESAFÍO -->
-<section class="challenge">
+<section data-nav="nv1" class="challenge">
   <p class="mono muted rv" data-i18n="c_label"></p>
   <div>
     <p class="big rv" data-i18n="c_big"></p>
@@ -371,7 +394,7 @@ section{position:relative}
 </section>
 
 <!-- ANTES / DESPUÉS -->
-<section class="ba" id="antes-despues">
+<section data-nav="nv2" class="ba" id="antes-despues">
   <div class="ba-scroll">
     <div class="ba-sticky">
       <div class="ba-side before">
@@ -401,7 +424,7 @@ section{position:relative}
 </section>
 
 <!-- FOTOGRAFÍA -->
-<section class="photo">
+<section data-nav="nv3" class="photo">
   <div>
     <div class="eyebrow mono rv"><b></b><span data-i18n="p_label"></span></div>
     <h2 class="h2 display rv" data-i18n="p_title"></h2>
@@ -418,7 +441,7 @@ section{position:relative}
 </section>
 
 <!-- CARRUSELES -->
-<section class="posts">
+<section data-nav="nv4" class="posts">
   <div class="head">
     <div><div class="eyebrow mono rv"><b></b><span data-i18n="po_label"></span></div><h2 class="h2 display rv" data-i18n="po_title"></h2></div>
     <p class="muted rv" data-i18n="po_hint"></p>
@@ -427,7 +450,7 @@ section{position:relative}
 </section>
 
 <!-- RESULTADOS -->
-<section class="results">
+<section data-nav="nv5" class="results">
   <div class="eyebrow mono rv"><b></b><span data-i18n="r_label"></span></div>
   <h2 class="h2 display rv" data-i18n="r_title"></h2>
   <p class="lead rv" style="margin-top:22px" data-i18n="r_lead"></p>
@@ -440,7 +463,7 @@ section{position:relative}
   <p class="src muted rv" data-i18n="r_src"></p>
 </section>
 
-<section class="learn">
+<section data-nav="nv6" class="learn">
   <p class="mono muted rv" data-i18n="l_label"></p>
   <p class="rv" data-i18n="learn"></p>
 </section>
@@ -460,6 +483,7 @@ section{position:relative}
    ========================================================= */
 const T={
 es:{
+  nv1:"Desafío", nv2:"Antes y después", nv3:"Fotografía", nv4:"Contenido", nv5:"Resultados", nv6:"Aprendizajes",
   back:"Proyectos", all_work:"Todos los proyectos", test:"Prueba", kicker:"Rediseño de Instagram · Contenido",
   intro:"Una imprenta con más de 30 años de historia y un Instagram que no la representaba. Lo rediseñé de cero: identidad visual, fotografía y contenido.",
   f_client:"Cliente", v_client:"Servigraff Soluciones Gráficas",
@@ -498,6 +522,7 @@ es:{
   cur_view:"Ver", cur_drag:"Arrastrá", cur_copy:"Copiar"
 },
 en:{
+  nv1:"Challenge", nv2:"Before & after", nv3:"Photography", nv4:"Content", nv5:"Results", nv6:"Learnings",
   back:"Work", all_work:"All projects", test:"Test", kicker:"Instagram redesign · Content",
   intro:"A print shop with 30+ years of history and an Instagram that didn’t represent it. I redesigned it from scratch: visual identity, photography and content.",
   f_client:"Client", v_client:"Servigraff Soluciones Gráficas",
@@ -562,11 +587,25 @@ const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},se
 let lang=store.get("lang")||((navigator.language||"es").toLowerCase().startsWith("es")?"es":"en");
 const tr=k=>T[lang][k];
 
+/* sin palabras viudas: une las dos últimas palabras de cada bloque de texto */
+function noWidows(root){
+  (root||document).querySelectorAll("p,h1,h2,h3,h4,li,figcaption,blockquote,dd,.lead,.big").forEach(el=>{
+    if(el.closest(".nav,.secnav,.intro,.marquee,button") || el.matches(".hero h1")) return;
+    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[]; let n; while(n=walk.nextNode()) nodes.push(n);
+    let full=""; const map=[]; nodes.forEach((nd,i)=>{ for(let k=0;k<nd.nodeValue.length;k++) map.push([i,k]); full+=nd.nodeValue; });
+    const end=full.replace(/\s+$/,"").length; if(!end) return;
+    const words=full.slice(0,end).trim().split(/\s+/); if(words.length<3 || words[words.length-1].length>14) return;
+    let j=end-1; while(j>=0 && !/\s/.test(full[j])) j--; if(j<0 || full[j]==="\u00a0") return;
+    let s=j; while(s>0 && /\s/.test(full[s-1])) s--;
+    for(let k=j;k>=s;k--){ const [ni,off]=map[k], nd=nodes[ni], v=nd.nodeValue; nd.nodeValue=v.slice(0,off)+(k===s?"\u00a0":"")+v.slice(off+1); }
+  });
+}
 function applyLang(){
   document.documentElement.lang=lang;
   $$("[data-i18n]").forEach(el=>{const v=T[lang][el.dataset.i18n]; if(v!=null) el.innerHTML=v;});
   $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   renderCarousels();
+  noWidows();
 }
 function setLang(l){
   if(l===lang) return; lang=l; store.set("lang",l);
@@ -706,6 +745,30 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) ret
   const o={v:0}; gsap.to(o,{v:to,duration:1.6,ease:"power3.out",onUpdate:()=>el.textContent=Math.round(o.v)});
 }),{threshold:.6});
 $$(".count").forEach(el=>cio.observe(el));
+/* menú de secciones */
+const navSecs=$$("[data-nav]"); let secnav=null, navLinks=[];
+if(navSecs.length>=3){
+  secnav=document.createElement("nav"); secnav.className="secnav"; secnav.setAttribute("aria-label","Secciones");
+  secnav.innerHTML=navSecs.map((el,i)=>`<a href="#" data-i="${i}"><span>${String(i+1).padStart(2,"0")}</span><b data-i18n="${el.dataset.nav}"></b></a>`).join("")+'<i class="secnav-prog"></i>';
+  document.body.appendChild(secnav); navLinks=$$("a",secnav);
+  navLinks.forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); const el=navSecs[+a.dataset.i]; if(lenis) lenis.scrollTo(el,{offset:-70,duration:1.4}); else el.scrollIntoView({behavior:"smooth"}); }));
+  const navTick=()=>{ const h=innerHeight, first=navSecs[0].getBoundingClientRect(), end=($(".next")||$("main")).getBoundingClientRect();
+    secnav.classList.toggle("show", first.top<h*.55 && end.top>h*.75);
+    let cur=0; navSecs.forEach((el,i)=>{ if(el.getBoundingClientRect().top<h*.45) cur=i; });
+    navLinks.forEach((a,i)=>a.classList.toggle("on",i===cur));
+    const top=first.top+scrollY, bot=end.top+scrollY-h;
+    $(".secnav-prog",secnav).style.width=(Math.min(1,Math.max(0,(scrollY-top+h*.55)/(bot-top+h*.55)))*100)+"%";
+    requestAnimationFrame(navTick); };
+  requestAnimationFrame(navTick);
+}
+
+/* ---------- volver arriba ---------- */
+const toTop=document.createElement("button"); toTop.className="totop"; toTop.setAttribute("aria-label","Volver arriba"); toTop.title="Volver arriba";
+toTop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>';
+document.body.appendChild(toTop);
+toTop.addEventListener("click",()=>{ if(typeof lenis!=="undefined"&&lenis) lenis.scrollTo(0,{duration:1.4}); else scrollTo({top:0,behavior:"smooth"}); });
+addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>innerHeight*.9),{passive:true});
+
 applyLang();
 requestAnimationFrame(tick);
 if(hasGsap&&!reduce){
